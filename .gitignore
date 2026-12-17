@@ -39,3 +39,13 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# copied by npx setup-skia-web, for the browser preview
+/public/canvaskit.wasm
+
+# signing
+*.keystore
+*.apk
+
+# QA screenshots
+/qa/

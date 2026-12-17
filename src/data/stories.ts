@@ -1,0 +1,41 @@
+/** Original short stories, about two minutes each when read aloud. */
+export const STORIES = [
+  { id: 'lantern', title: 'The smallest lantern', note: 'A storm, and one tiny yellow dot', art: 'decor-76', text: [
+    'At the edge of the North Pole, past the workshop and past the reindeer barn, there was a post with a lantern on it. It was the smallest lantern in the village.',
+    'All the other lanterns had important jobs. One lit the sleigh. One lit the kitchen. One lit the long table where the elves wrapped presents. The smallest lantern lit nothing but snow.',
+    'On Christmas Eve a storm came down from the mountains. The wind blew so hard that one by one the big lanterns went out. The sleigh lantern. The kitchen lantern. The long table lantern. Puff, puff, puff.',
+    'High above, Santa looked down and saw only white. No village. No barn. No way home.',
+    'Then Rudolph snorted. Far below, behind the post where the wind could not quite reach, was one tiny yellow dot.',
+    '“There,” said Santa. “That is home.”',
+    'They came down softly, right beside the post. Santa took off his glove and warmed the little glass with his hand.',
+    'Every year since then, before the sleigh leaves, somebody walks out past the barn to light the smallest lantern first.',
+  ] },
+  { id: 'mitten', title: 'One red mitten', note: 'Nadia had two until Tuesday', art: 'fun-16', text: [
+    'Nadia had two red mittens until Tuesday. On Wednesday she had one.',
+    'She looked under the bench at the bus stop. She looked in the hood of her coat. She even looked in the fridge, because you never know.',
+    'On Thursday it snowed, so she wore the one mitten and kept the other hand in her pocket.',
+    'That afternoon she saw a boy at the bus stop. He had no mittens at all, and he was blowing on his fingers.',
+    'Nadia thought about it for a whole minute. Then she gave him the red mitten. “Take turns,” she said. “Left hand, then right hand. It works.”',
+    'On Friday there was a parcel on her step. No name on it, only a stamp with a tiny sleigh.',
+    'Inside were three red mittens, and a note in very curly writing. It said, “One to replace the one you lost. One to replace the one you gave. And one spare, because I know how it goes.”',
+  ] },
+  { id: 'elf', title: 'The elf who could not wrap', note: 'Lumpy corners, and a good idea', art: 'fun-29', text: [
+    'Pim was a careful elf, a cheerful elf, and the worst wrapper in the workshop.',
+    'His corners were lumpy. His ribbons came undone. Once he wrapped a teapot and it still looked exactly like a teapot, only cross.',
+    '“Never mind,” said the other elves, kindly, and they gave him the job of sweeping up the scraps.',
+    'Pim swept up red scraps and gold scraps and scraps with little trees on them. It seemed a shame to throw them out. So every night he glued a few together.',
+    'On the last night before Christmas, the paper ran out. There was one present left on the long table, and it was the biggest one of all.',
+    'Everybody looked at the empty roll. Pim went quietly to his cupboard and came back with a sheet as wide as a sail, made of a thousand tiny pieces.',
+    'It took six elves to fold it. The corners were lumpy. The ribbon came undone twice. It was the most beautiful present anyone had ever seen.',
+    'Now there is a second job in the workshop. It is called Pim, and it is the best one.',
+  ] },
+  { id: 'post', title: 'The letter with no address', note: 'How does the post find its way?', art: 'fun-37', text: [
+    'The North Pole post office opens at six. At one minute past, a letter fell through the slot with nothing on the front at all.',
+    'No name. No street. Only a smudge that might have been jam.',
+    'The postmaster, a very old puffin, turned it over three times. “We cannot deliver a letter to nobody,” she said, and opened it.',
+    'It said, “Dear anyone. I am fine. I just wanted to check that somebody is there.”',
+    'The puffin sat down. Then she took out her best pen and wrote, “Dear you. Somebody is.”',
+    'She did not know where to send it, so she made a hundred copies and put one in every mailbag going everywhere.',
+    'That is why, if you look carefully at the bottom of a Christmas card, under all the names, there is sometimes a little smudge that looks like jam.',
+  ] },
+];
