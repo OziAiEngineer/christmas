@@ -3,13 +3,13 @@ import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Button, Chips, Page, thud, tick, Txt } from '../components/ui';
 import { STICKERS } from '../data/art';
+import { T } from '../lib/lang';
 import { isFull, put, santaMove, winLine, type Board, type Level } from '../lib/ttt';
 import { C, GUTTER, R } from '../theme';
 
 const EMPTY: Board = Array(9).fill(null);
 /** Crossed candy canes are the cross, Santa's round face is the nought. */
 const ART = { child: STICKERS.find((x) => x.id === 'fun-10')!.src, santa: require('../../assets/art/santa.webp') };
-const ROWS = ['top', 'middle', 'bottom'], COLS = ['left', 'centre', 'right'];
 
 export default function TicTacToe() {
   const [board, setBoard] = useState(EMPTY);
@@ -35,17 +35,17 @@ export default function TicTacToe() {
 
   const again = () => { const f = first === 'child' ? 'santa' : 'child'; setFirst(f); setTurn(f); setBoard(EMPTY); };
   const restart = (l: Level) => { setLevel(l); setBoard(EMPTY); setTurn('child'); setFirst('child'); setWins({ child: 0, santa: 0 }); };
-  const status = winner === 'child' ? 'You beat Santa' : winner === 'santa' ? 'Santa got this one' : over ? 'Nobody wins this time' : turn === 'child' ? 'Your turn' : 'Santa is thinking';
+  const status = winner === 'child' ? T.ttt.won : winner === 'santa' ? T.ttt.lost : over ? T.ttt.draw : turn === 'child' ? T.ttt.yourTurn : T.ttt.thinking;
   return (
-    <Page title="Noughts and crosses" footer={<Button label={over ? 'Play again' : 'Start over'} icon="refresh" tone={over ? 'red' : 'quiet'} onPress={again} />}>
-      <View style={{ marginHorizontal: -GUTTER }}><Chips options={[{ id: 'easy', label: 'Easy' }, { id: 'medium', label: 'Medium' }, { id: 'hard', label: 'Hard' }]} value={level} onChange={restart} /></View>
+    <Page title={T.play.ttt} footer={<Button label={over ? T.ttt.again : T.ttt.restart} icon="refresh" tone={over ? 'red' : 'quiet'} onPress={again} />}>
+      <View style={{ marginHorizontal: -GUTTER }}><Chips options={[{ id: 'easy', label: T.ttt.easy }, { id: 'medium', label: T.ttt.medium }, { id: 'hard', label: T.ttt.hard }]} value={level} onChange={restart} /></View>
       <View style={s.score}>
-        <Side art={ART.child} name="You" wins={wins.child} on={turn === 'child' && !over} />
-        <Side art={ART.santa} name="Santa" wins={wins.santa} on={turn === 'santa' && !over} />
+        <Side art={ART.child} name={T.ttt.you} wins={wins.child} on={turn === 'child' && !over} />
+        <Side art={ART.santa} name={T.santa} wins={wins.santa} on={turn === 'santa' && !over} />
       </View>
       <View style={s.board}>
         {board.map((m, i) => (
-          <Pressable key={i} accessibilityRole="button" accessibilityLabel={`${ROWS[Math.floor(i / 3)]} ${COLS[i % 3]}, ${m === 'child' ? 'you' : m === 'santa' ? 'Santa' : 'empty'}`}
+          <Pressable key={i} accessibilityRole="button" accessibilityLabel={`${T.ttt.square(Math.floor(i / 3), i % 3)}, ${m === 'child' ? T.ttt.you : m === 'santa' ? T.santa : T.ttt.empty}`}
             disabled={!!m || over || turn !== 'child'} onPress={() => play(i, 'child')}
             style={({ pressed }) => [s.cell, pressed && { backgroundColor: C.raised }, line?.includes(i) && { backgroundColor: '#FBE3DF' }]}>
             {m && <Image source={ART[m]} style={{ width: '76%', height: '76%' }} contentFit="contain" />}
@@ -60,14 +60,16 @@ export default function TicTacToe() {
 const Side = ({ art, name, wins, on }: { art: number; name: string; wins: number; on: boolean }) => (
   <View style={[s.side, { borderColor: on ? C.ink : 'transparent' }]}>
     <Image source={art} style={{ width: 36, height: 36 }} contentFit="contain" />
-    <Txt v="label" style={{ flex: 1 }}>{name}</Txt>
-    <Txt v="heading" accessibilityRole="text" style={{ fontVariant: ['tabular-nums'] }}>{wins}</Txt>
+    <View style={{ flex: 1 }}>
+      <Txt v="label" numberOfLines={1} adjustsFontSizeToFit>{name}</Txt>
+      <Txt v="heading" accessibilityRole="text" style={{ fontVariant: ['tabular-nums'] }}>{wins}</Txt>
+    </View>
   </View>
 );
 
 const s = StyleSheet.create({
   score: { flexDirection: 'row', gap: 12, marginVertical: 20 },
-  side: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: C.card, borderRadius: R.control, borderWidth: 2, paddingHorizontal: 12, minHeight: 56 },
-  board: { width: '100%', maxWidth: 400, alignSelf: 'center', aspectRatio: 1, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignContent: 'space-between' },
+  side: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: C.card, borderRadius: R.control, borderWidth: 2, paddingHorizontal: 12, paddingVertical: 8, minHeight: 56 },
+  board: { direction: 'ltr', width: '100%', maxWidth: 400, alignSelf: 'center', aspectRatio: 1, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignContent: 'space-between' },
   cell: { width: '32%', height: '32%', backgroundColor: C.card, borderRadius: R.card, alignItems: 'center', justifyContent: 'center' },
 });

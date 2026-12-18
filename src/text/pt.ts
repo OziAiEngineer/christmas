@@ -1,0 +1,381 @@
+import type { Text } from './en';
+
+/** Português do Brasil, sempre com “você”. Nada que revele se a criança é menino ou menina. */
+const s = (n: number, one: string, many: string) => `${n} ${n < 2 ? one : many}`;
+
+export const pt: Text = {
+  santa: 'Papai Noel',
+  santaClaus: 'Papai Noel',
+  northPole: 'Polo Norte',
+  merryChristmas: 'Feliz Natal',
+  friend: 'meu anjo', // serve para menina e menino. Só aparece no meio ou no fim da frase
+  back: 'Voltar',
+  close: 'Fechar',
+  ad: 'Anúncio',
+  tryAgain: 'Tente de novo.',
+  duration: (d, h, m) => (d ? `${s(d, 'dia', 'dias')} e ${h} h` : h ? `${h} h e ${m} min` : `${m} min`),
+
+  language: { title: 'Escolha o idioma', note: 'Dá para mudar depois em Configurações', go: 'Continuar' },
+  welcome: {
+    skip: 'Pular', next: 'Avançar', start: 'Abrir o correio',
+    step: (n, of) => `${n} de ${of}`,
+    pages: [
+      { title: 'Papai Noel liga e chama pelo nome', text: 'Por voz ou vídeo, agora ou mais tarde, ele fala sobre o que você escolher. Tudo o que ele diz foi escrito com antecedência' },
+      { title: 'Sua foto em um cartão de Natal', text: 'Encaixe um rosto na moldura, junte adesivos e uma mensagem, depois envie ou guarde' },
+      { title: 'Siga o trenó na véspera de Natal', text: '53 paradas no mapa. Até lá, tem cartas, quiz e histórias para dormir' },
+    ],
+  },
+
+  tabs: { home: 'Correio', make: 'Criar', santa: 'Papai Noel', play: 'Brincar', saved: 'Salvos' },
+
+  home: {
+    settings: 'Configurações',
+    december: 'de dezembro', // embaixo do número 25
+    days: (n) => (n < 2 ? 'dia' : 'dias'),
+    until: 'para o Natal',
+    and: (h, m) => `e ${h} h ${m} min`,
+    countdown: (d, h) => `${s(d, 'dia', 'dias')} e ${s(h, 'hora', 'horas')} para o Natal`,
+    card: 'Cartão com foto',
+    cardNote: 'Encaixe um rosto na moldura, depois junte adesivos e uma mensagem',
+    write: 'Carta ao Papai Noel',
+    dear: 'Querido Papai Noel,',
+    call: 'Ligação do Papai Noel',
+    sleigh: 'Siga o trenó',
+    atHome: 'O trenó está em casa',
+    onTheWay: (stop) => `Próxima parada: ${stop}`,
+    takeOff: (time) => `Decolagem em ${time}`,
+    landing: (time) => `Pouso em ${time}`,
+    wish: 'Mensagem do dia',
+    onCard: 'Pôr em um cartão',
+    share: 'Compartilhar a mensagem',
+  },
+
+  make: {
+    title: 'Criar',
+    kinds: {
+      frame: { label: 'Molduras', note: 'Sua foto fica dentro da moldura' },
+      face: { label: 'Rostos', note: 'Ponha seu rosto em um biscoito de gengibre, um boneco de neve ou uma rena' },
+      border: { label: 'Bordas', note: 'Enfeites em volta da foto inteira' },
+      card: { label: 'Cartões', note: 'Escreva uma mensagem, não precisa de foto' },
+      letter: { label: 'Cartas', note: 'Papel para escrever ao Papai Noel ou para a resposta dele' },
+    },
+    design: (kind, n) => `${kind}, modelo ${n}`,
+  },
+
+  play: {
+    title: 'Brincar',
+    quiz: 'Quiz de Natal', quizNote: 'Oito perguntas, diferentes a cada vez',
+    ttt: 'Jogo da velha', tttNote: 'Jogue contra o Papai Noel. No difícil, ele nunca perde',
+    stories: 'Histórias para dormir', storiesNote: 'Quatro bem curtinhas. O Papai Noel pode ler em voz alta',
+    wishes: 'Mensagens', wishesNote: 'Frases para enviar ou pôr em um cartão',
+    wallpapers: 'Papéis de parede', wallpapersNote: 'Vinte e quatro para escolher',
+  },
+
+  santaTab: {
+    hasPhone: 'O Papai Noel tem telefone', hasPhoneNote: 'Ele chama a criança pelo nome e fala sobre o que você escolher',
+    willRing: 'O Papai Noel vai ligar', willRingNote: (time) => `Horário: ${time}. Deixe o app aberto e ele liga na hora certa.`,
+    cancel: 'Cancelar a ligação', voice: 'Chamada de voz', video: 'Chamada de vídeo',
+    chat: 'Papo com o Papai Noel', chatNote: 'Pergunte sobre as renas, os duendes ou a chaminé',
+    sleigh: 'Siga o trenó', sleighNote: 'Cinquenta e três paradas na véspera de Natal',
+    list: 'Lista dos bonzinhos', listNote: 'Marque o que você fez hoje e procure seu nome',
+  },
+
+  saved: {
+    title: 'Salvos', empty: 'Nada por aqui ainda', emptyNote: 'Os cartões, fotos e cartas que você salvar ficam esperando aqui',
+    item: (n, of, date) => `${n} de ${of}, salvo em ${date}`,
+  },
+
+  call: {
+    title: 'Ligação do Papai Noel',
+    who: 'Para quem ele vai ligar?', name: 'Nome da criança', firstName: 'Primeiro nome', whoNote: 'Ele diz o nome em voz alta. O nome não sai deste aparelho',
+    about: 'Sobre o que ele vai falar?',
+    how: 'Voz ou vídeo?', voice: 'Voz', video: 'Vídeo', videoNote: 'O Papai Noel é um desenho, e a criança se vê no cantinho da tela. Nada é gravado',
+    when: 'Quando?', now: 'Agora', in30s: 'Em 30 segundos', in5m: 'Em 5 minutos', in30m: 'Em meia hora', in2h: 'Em 2 horas',
+    laterNote: 'Na hora certa se o app estiver aberto. Se estiver fechado, chega uma notificação, que pode atrasar alguns minutos',
+    noVoice: 'Este aparelho não tem voz para este idioma, então as palavras do Papai Noel aparecem na tela',
+    ring: 'Ligar agora', plan: 'Agendar ligação',
+    keepOpen: 'Deixe o app aberto', keepOpenNote: 'As notificações estão desativadas, então o Papai Noel só consegue ligar com o app na tela.',
+    channel: 'Ligações do Papai Noel',
+    calling: 'O Papai Noel está ligando', tap: 'Toque para atender',
+  },
+  phone: {
+    from: 'Ligação do', videoFrom: 'Chamada de vídeo do', // “Papai Noel” vem na linha de baixo
+    decline: 'Recusar', answer: 'Atender', hangUp: 'Desligar', ended: 'Ligação encerrada', bye: 'Feliz Natal!',
+    yourTurn: 'Sua vez. Toque depois de responder',
+  },
+  topics: {
+    hello: { label: 'Só para dar um oi', lines: [
+      'Ho ho ho! Olá, {name}, aqui é o Papai Noel, ligando do Polo Norte.',
+      'Aqui tem neve por todo lado. As renas estão até com gelinho no nariz. Como você está hoje?',
+      'Que bom ouvir isso. Me conte, o que você mais espera neste Natal?',
+      'Que coisa boa de esperar. Já anotei no meu livrão.',
+      'Agora preciso voltar para a oficina. Cuidem bem uns dos outros. Feliz Natal, {name}!',
+    ] },
+    kind: { label: 'Parabéns pela gentileza', lines: [
+      'Ho ho ho! É você, {name}? Aqui é o Papai Noel, já com os óculos de leitura.',
+      'Hoje cedo caiu uma carta na minha mesa. Ela diz que você anda fazendo muitas gentilezas. O que você fez?',
+      'Olha só. É bem esse tipo de coisa que eu gosto de ler.',
+      'Vou contar uma coisa. Só a gentileza faz o trenó andar mais rápido. As renas sentem.',
+      'Obrigado, {name}. Continue assim, e tenha um Natal muito feliz!',
+    ] },
+    tidy: { label: 'Hora de arrumar o quarto', lines: [
+      'Ho ho ho! Olá, {name}, é o Papai Noel. Estou com um probleminha e preciso da sua ajuda.',
+      'Eu chego de noite, está tudo escuro, e minhas botas são enormes. Tem algum brinquedo no chão do seu quarto?',
+      'Hum. No ano passado eu pisei em uma pecinha de montar. Gritei ai tão alto que o Rudolph caiu.',
+      'Você pode arrumar tudo antes de dormir, para eu ter onde pisar?',
+      'Obrigado, {name}. Meus pés também agradecem. Feliz Natal!',
+    ] },
+    bedtime: { label: 'Hora de dormir', lines: [
+      'Olá, {name}, aqui é o Papai Noel. Estou falando baixinho, porque os duendes já dormiram.',
+      'Está ficando tarde. Você já escovou os dentes?',
+      'Muito bem. Agora ache o cantinho mais gostoso da cama e puxe a coberta até o queixo.',
+      'Só consigo pousar o trenó quando todo mundo na casa está dormindo.',
+      'Boa noite, {name}. Durma bem e sonhe bonito. Feliz Natal.',
+    ] },
+    brave: { label: 'Coragem, vai dar certo', lines: [
+      'Ho ho ho! Olá, {name}, é o Papai Noel. Fiquei sabendo que vem aí uma coisa importante para você.',
+      'Posso contar um segredo? Eu fico um pouco nervoso em toda véspera de Natal.',
+      'Sabe o que eu faço? Puxo o ar bem devagar e solto o ar bem devagar. Tente comigo.',
+      'Isso. Ter coragem é só ir em frente com um friozinho na barriga.',
+      'Você consegue, {name}. Todo mundo no Polo Norte está torcendo por você!',
+    ] },
+  },
+
+  chat: {
+    hello: 'Ho ho ho, {name}! Meu chá está pronto e tenho cinco minutos livres. O que você quer saber?',
+    writing: 'O Papai Noel está escrevendo', write: 'Escreva ao Papai Noel', question: 'Sua pergunta', send: 'Enviar',
+    fallback: 'Meus óculos embaçaram e não consegui ler direito. Pergunte sobre as renas, os duendes ou a chaminé.',
+    // As palavras também aparecem sem acento, como as crianças digitam.
+    answers: [
+      // “brig” sozinho não: pegaria “brigado”, de “obrigado”.
+      { words: ['trist', 'sozinh', 'solidão', 'solidao', 'medo', 'assust', 'apavor', 'pesadelo', 'chora', 'chorei', 'choro', 'machuc', 'magoa', 'magoou', 'dói', 'doi ', 'doendo', 'dor ', 'dores ', 'bateu', 'bateram', 'batem', 'me bate', 'bate em mim', 'apanh', 'empurr', 'me chut', 'saudade', 'sinto falta', 'sinto muita falta', 'sentindo falta', 'me sinto mal', 'me sentindo mal', 'me sinto só ', 'me sinto so ', 'estou mal ', 'tô mal ', 'to mal ', 'ninguém gosta', 'ninguem gosta', 'ninguém me', 'ninguem me', 'ninguém brinca', 'ninguem brinca', 'não tenho amig', 'nao tenho amig', 'não gostam de mim', 'nao gostam de mim', 'bullying', 'zoam', 'me xing', 'me zoa', 'zomba', 'gritam comigo', 'grita comigo', 'brigam', 'brigando', 'brigou', 'brigaram', 'me odeia', 'morreu', 'morrer', 'ansios', 'angústia', 'angustia', 'preocupad'], reply: 'Sinto muito que as coisas estejam assim, {name}. Por favor, conte isso hoje mesmo a um adulto em quem você confia. Ele vai querer saber, e vai dar um abraço bem apertado em você.' },
+      { words: ['existe', 'existir', 'de verdade', 'é real', 'e real ', 'real ', 'mentira', 'acredit', 'inventad'], reply: 'Você está falando comigo, {name}, e a bondade é sempre de verdade. Para mim, é isso que mais importa.' },
+      { words: ['rudolph', 'rudolf', 'rodolfo', 'rodolf', 'nariz vermelho'], reply: 'O Rudolph vai na frente, como sempre. O nariz dele brilha mais na neblina, ou quando alguém deixa cenouras para ele.' },
+      { ask: 'O que as renas comem?', words: ['rena ', 'renas ', 'corredora', 'dançarina', 'dancarina', 'empinadora', 'raposa', 'cometa', 'cupido', 'trovão', 'trovao', 'relâmpago', 'relampago'], reply: 'Musgo, feno e muita cenoura. O Rudolph escolhe as mais crocantes e deixa o resto para a rena Raposa.' },
+      { ask: 'Como você passa pela chaminé?', words: ['chamin', 'lareira', 'você entra', 'voce entra', 'vc entra', 'entra em casa', 'entra na minha casa', 'entrar em casa', 'entrar na minha casa'], reply: 'Puxo o ar, penso em coisas fininhas e vou me espremendo. Se não tem chaminé, uso uma chave mágica que abre uma porta, uma vez por ano.' },
+      { ask: 'Estou na lista dos bonzinhos?', words: ['na lista', 'lista dos', 'lista das', 'sua lista', 'bonzinh', 'boazinh', 'comport', 'levad', 'travess', 'malcriad', 'fui bom', 'fui boa', 'fui mau', 'fui má', 'fui ma ', 'obedec'], reply: 'A lista fica aberta até a véspera de Natal, {name}. Uma gentileza hoje sempre conta. Você pode procurar seu nome na Lista dos bonzinhos.' },
+      { ask: 'O que os duendes fazem o ano todo?', words: ['duende', 'elfo', 'gnomo', 'oficina', 'ajudante'], reply: 'De janeiro a novembro, eles constroem brinquedos. Em dezembro, embrulham. No dia 26, dormem onze horas seguidas, e ninguém pode nem cantarolar.' },
+      { ask: 'De qual biscoito você mais gosta?', words: ['biscoit', 'bolacha', 'cookie', 'gengibre', 'leite', 'lanche', 'panetone', 'rabanada', 'bolo ', 'comida', 'comer ', 'você come ', 'voce come ', 'vc come ', 'fome'], reply: 'De qualquer um feito por você. Se a pergunta é para um amigo seu, o de gengibre. E uma cenoura para a equipe, por favor.' },
+      { ask: 'Quantos anos você tem?', words: ['quantos anos', 'idade', 'aniversári', 'aniversari', 'velho ', 'velhinho', 'você nasceu', 'voce nasceu', 'vc nasceu'], reply: 'Parei de contar depois de algumas centenas. A Mamãe Noel faz um bolo só e põe quantas velas couberem.' },
+      { ask: 'Quem é a Mamãe Noel?', words: ['mamãe noel', 'mamae noel', 'esposa', 'sua mulher', 'casado', 'casou'], reply: 'Ela planeja a rota, confere o tempo e conserta o trenó. Eu quase só seguro as rédeas e digo ho ho ho.' },
+      { words: ['presente', 'brinquedo', 'quero um', 'quero ganhar', 'quero o ', 'quero a ', 'quero de natal', 'queria um', 'queria ganhar', 'ganhar', 'pedido', 'pedir', 'desejo', 'me dá ', 'me da ', 'me traz', 'me traga', 'trazer', 'vai trazer'], reply: 'Escreva em uma carta, para não se perder embaixo da minha mesa. Tem papel em Criar. Um desejo grande para você e um para outra pessoa dá muito certo.' },
+      { words: ['quando ', 'que horas', 'que dia', 'quanto tempo', 'quantos dias', 'quanto falta', 'falta muito', 'chega', 'você vem', 'voce vem', 'vc vem', 'vai vir', 'meia noite', 'véspera', 'vespera'], reply: 'Depois da meia-noite, quando todo mundo estiver dormindo. Na véspera de Natal, você pode seguir o trenó no mapa.' },
+      { ask: 'Como é o Polo Norte?', words: ['polo norte', 'pólo norte', 'você mora', 'voce mora', 'vc mora', 'onde mora', 'sua casa', 'frio', 'clima', 'neve', 'nevando', 'nevar'], reply: 'Branco, silencioso e com cheirinho de canela. Em dezembro o sol nem aparece, então penduramos lampiões por todo canto.' },
+      { words: ['obrigad', 'brigad', 'valeu', 'vlw ', 'agradeç', 'agradec'], reply: 'Foi um prazer, {name}. A boa educação chega até o Polo Norte.' },
+      { words: ['te amo', 'amo você', 'amo voce', 'amo vc', 'amo muito você', 'amo muito voce', 'te adoro', 'adoro você', 'adoro voce', 'adoro vc', 'gosto de você', 'gosto de voce', 'gosto de vc', 'gosto muito de você', 'gosto muito de voce', 'gosto muito de vc'], reply: 'Isso aqueceu até a minha barba. Obrigado, {name}.' },
+      { words: ['tchau', 'xau ', 'adeus', 'boa noite', 'até logo', 'ate logo', 'até mais', 'ate mais', 'até amanhã', 'ate amanha', 'bye '], reply: 'Até logo, {name}. Um abraço bem quentinho, e cuidem bem uns dos outros.' },
+      { words: ['oi ', 'oie ', 'oii', 'olá', 'ola ', 'ei ', 'e aí', 'e ai ', 'bom dia', 'boa tarde', 'alô', 'alo ', 'feliz natal', 'feliz ano novo'], reply: 'Ho ho ho! Olá, {name}. Puxe um banquinho para perto do fogo. O que você quer saber?' },
+    ],
+  },
+
+  niceList: {
+    title: 'Lista dos bonzinhos', who: 'Que nome vamos procurar?', name: 'Seu nome', firstName: 'Primeiro nome',
+    what: 'O que você fez hoje?', look: 'Procurar na lista',
+    nice: 'Na lista dos bonzinhos', nearly: 'Quase na lista dos bonzinhos',
+    result: (n) => `${s(n, 'boa ação', 'boas ações')} hoje. O Papai Noel sublinhou seu nome.`,
+    oneMore: 'Falta só mais uma boa ação.',
+    deeds: [
+      'Dividi uma coisa que eu queria só para mim',
+      'Ajudei sem ninguém pedir',
+      'Pedi desculpas de coração',
+      'Fui gentil com quem estava de fora',
+      'Agradeci a alguém hoje',
+      'Escovei os dentes',
+    ],
+    ideas: [
+      'Faça um desenho para alguém.',
+      'Pergunte a um adulto se você pode ajudar em uma tarefa.',
+      'Deixe outra pessoa ir primeiro hoje.',
+      'Diga a uma pessoa por que você gosta dela.',
+    ],
+  },
+
+  tracker: {
+    title: 'Siga o trenó', practice: 'Voo de teste',
+    mapHome: 'Mapa. O Papai Noel está no Polo Norte', mapTo: (stop) => `Mapa. Próxima parada do Papai Noel: ${stop}`, home: 'casa',
+    atPole: 'O Papai Noel está no Polo Norte', next: (stop) => `Próxima parada: ${stop}`, heading: 'Voltando para casa',
+    left: (stop) => `Parada anterior: ${stop}`, tookOff: 'Acabou de decolar',
+    visited: 'Paradas visitadas', of: (n, all) => `${n} de ${all}`,
+    near: (stop) => `Perto de você (${stop})`,
+    prev: 'Parada anterior', pause: 'Pausar', play: 'Iniciar', forward: 'Próxima parada', now: 'Voltar para agora', watch: 'Ver um voo de teste',
+  },
+  stops: [
+    'Kiritimati', 'Auckland', 'Suva', 'Sydney', 'Melbourne', 'Brisbane', 'Tóquio', 'Seul', 'Manila', 'Perth', 'Singapura',
+    'Jacarta', 'Bangkok', 'Daca', 'Calcutá', 'Délhi', 'Lahore', 'Karachi', 'Dubai', 'Riad', 'Nairóbi', 'Istambul',
+    'Rovaniemi', 'Atenas', 'Cairo', 'Cidade do Cabo', 'Lagos', 'Roma', 'Berlim', 'Paris', 'Madri', 'Londres', 'Dublin',
+    'Reykjavik', 'Acra', 'Praia', 'Nuuk', 'Rio de Janeiro', 'Buenos Aires', 'Caracas', 'Halifax', 'Nova York', 'Toronto',
+    'Miami', 'Lima', 'Cidade da Guatemala', 'Cidade do México', 'Chicago', 'Denver', 'Vancouver', 'Los Angeles', 'Anchorage', 'Honolulu',
+  ],
+
+  ttt: {
+    easy: 'Fácil', medium: 'Médio', hard: 'Difícil', you: 'Você',
+    again: 'Jogar de novo', restart: 'Recomeçar',
+    won: 'Você venceu o Papai Noel', lost: 'Esta foi do Papai Noel', draw: 'Deu velha', yourTurn: 'Sua vez', thinking: 'O Papai Noel está pensando',
+    square: (row, col) => `${['em cima', 'no meio', 'embaixo'][row]}, ${['à esquerda', 'no centro', 'à direita'][col]}`,
+    empty: 'vazio',
+  },
+
+  quiz: {
+    question: (n, of) => `Pergunta ${n} de ${of}`, next: 'Próxima pergunta', score: 'Ver o resultado', again: 'Jogar de novo',
+    result: (n, of) => `${n} de ${of}`,
+    all: 'Acertou todas. O Papai Noel quer você na equipe dele', most: 'Os duendes adoraram', few: 'Agora você sabe oito coisas novas sobre o Natal',
+    right: 'Isso mesmo', answer: (a) => `A resposta: ${a}`,
+    isRight: (a) => `${a}, resposta certa`, isWrong: (a) => `${a}, não é esta`,
+    list: [
+      { q: 'Qual rena tem o nariz vermelho?', a: ['Rudolph', 'Cometa', 'Relâmpago'], why: 'Ele apareceu pela primeira vez em 1939, em um livro infantil de Robert L. May.' },
+      { q: 'Quantas renas puxam o trenó, contando com o Rudolph?', a: ['Nove', 'Sete', 'Doze'], why: 'São oito do poema antigo, mais o Rudolph.' },
+      { q: 'Que país dá a Londres a árvore da Trafalgar Square?', a: ['Noruega', 'Canadá', 'Alemanha'], why: 'Oslo manda uma todo ano desde 1947.' },
+      { q: 'Quantas pontas um floco de neve costuma ter?', a: ['Seis', 'Cinco', 'Oito'], why: 'A água congela em cristais de seis lados.' },
+      { q: 'O que vem dentro do “cracker”, o estalinho de Natal dos ingleses?', a: ['Uma coroa de papel e uma piada', 'Uma vela', 'Uma cenoura'], why: 'Um confeiteiro de Londres inventou os “crackers” na década de 1840.' },
+      { q: 'Na música “Os Doze Dias de Natal”, que ave está na pereira?', a: ['Uma perdiz', 'Uma pombinha', 'Um cisne'], why: 'A perdiz chega logo no primeiro dia.' },
+      { q: 'Quem roubou o Natal no livro do Dr. Seuss?', a: ['O Grinch', 'Scrooge', 'Jack Frost'], why: 'No fim, ele devolve tudo.' },
+      { q: 'Em que país muita gente come frango frito no Natal?', a: ['Japão', 'Noruega', 'Peru'], why: 'É uma comida de Natal popular por lá desde os anos 1970.' },
+      { q: 'Na música do boneco de neve Frosty, o que é o nariz dele?', a: ['Um botão', 'Uma cenoura', 'Uma cereja'], why: 'A música dá a ele um cachimbo de sabugo de milho e um nariz de botão.' },
+      { q: 'Que estação do ano é na Austrália no Natal?', a: ['Verão', 'Inverno', 'Primavera'], why: 'Ao sul do equador, as estações são trocadas, como no Brasil.' },
+      { q: 'Embaixo de que planta as pessoas se beijam no Natal?', a: ['Visco', 'Azevinho', 'Hera'], why: 'O visco cresce nos galhos de outras árvores.' },
+      { q: 'Que flor é chamada de estrela do Natal em muitos países?', a: ['Bico-de-papagaio', 'Tulipa', 'Rosa'], why: 'Também chamada de poinsétia, ela vem do México, e as partes vermelhas são folhas.' },
+      { q: 'De que cor são os olhos das renas no inverno?', a: ['Azuis', 'Dourados', 'Verdes'], why: 'Eles mudam de dourado para azul para enxergar melhor no escuro.' },
+      { q: 'Que cidade da Finlândia se diz a casa oficial do Papai Noel?', a: ['Rovaniemi', 'Helsinque', 'Turku'], why: 'Ela fica quase em cima do Círculo Polar Ártico.' },
+      { q: 'O que as crianças da Holanda deixam para o Sinterklaas?', a: ['Um sapato', 'Um chapéu', 'Uma colher'], why: 'Muitas vezes com uma cenoura dentro, para o cavalo dele.' },
+      { q: 'Como se chama o dia 26 de dezembro no Reino Unido?', a: ['Boxing Day', 'Bonfire Day', 'Pancake Day'], why: 'É o “dia das caixas”, provavelmente por causa das caixas que os trabalhadores ganhavam.' },
+      { q: 'Em que balé dança a Fada Açucarada?', a: ['O Quebra-Nozes', 'O Lago dos Cisnes', 'Cinderela'], why: 'O balé de Tchaikovsky estreou em 1892.' },
+      { q: 'O que as renas perdem e ganham de novo todo ano?', a: ['Os chifres', 'O rabo', 'Os cascos'], why: 'As fêmeas costumam ficar com os delas durante o inverno.' },
+      { q: 'Que música começa, em inglês, com “Dashing through the snow”?', a: ['Jingle Bells', 'Noite Feliz', 'Deck the Halls'], why: 'Foi publicada em 1857 com o nome “One Horse Open Sleigh”.' },
+      { q: 'Quem é o patrão de Bob Cratchit em “Um Conto de Natal”?', a: ['Ebenezer Scrooge', 'Jacob Marley', 'Pequeno Tim'], why: 'Depois de uma noite com os fantasmas, ele vira um patrão muito melhor.' },
+    ],
+  },
+
+  stories: {
+    read: 'O Papai Noel lê para você', stop: 'Parar a leitura',
+    list: [
+      { title: 'O menor lampião', note: 'Uma tempestade e um pontinho amarelo', text: [
+        'Na beiradinha do Polo Norte, depois da oficina e depois do estábulo das renas, havia um poste com um lampião. Era o menor lampião da vila.',
+        'Todos os outros lampiões tinham trabalhos importantes. Um iluminava o trenó. Um iluminava a cozinha. Um iluminava a mesa comprida onde os duendes embrulhavam os presentes. O menor lampião só iluminava neve.',
+        'Em uma véspera de Natal, uma tempestade desceu das montanhas. O vento soprou tão forte que os lampiões grandes foram se apagando, um por um. O lampião do trenó. O lampião da cozinha. O lampião da mesa comprida. Puf, puf, puf.',
+        'Lá do alto, o Papai Noel olhou para baixo e só viu branco. Nada de vila. Nada de estábulo. Nada de caminho para casa.',
+        'Então o Rudolph bufou. Lá embaixo, atrás do poste, onde o vento quase não chegava, havia um pontinho amarelo.',
+        '“Ali”, disse o Papai Noel. “Ali é a nossa casa.”',
+        'Eles desceram de mansinho, bem ao lado do poste. O Papai Noel tirou a luva e aqueceu o vidrinho com a mão.',
+        'Desde então, todo ano, antes de o trenó partir, alguém caminha até depois do estábulo para acender primeiro o menor lampião.',
+      ] },
+      { title: 'Uma luva vermelha', note: 'Até terça-feira, Nádia tinha duas', text: [
+        'Até terça-feira, Nádia tinha duas luvas vermelhas. Na quarta, tinha uma.',
+        'Ela procurou embaixo do banco do ponto de ônibus. Procurou no capuz do casaco. Procurou até na geladeira, porque nunca se sabe.',
+        'Na quinta nevou, então ela usou a única luva e guardou a outra mão no bolso.',
+        'Naquela tarde, ela viu um menino no ponto de ônibus. Ele não tinha luva nenhuma e soprava os dedos para esquentar.',
+        'Nádia pensou por um minuto inteiro. Depois deu a luva vermelha para ele. “Vai trocando”, disse ela. “Mão esquerda, depois mão direita. Funciona.”',
+        'Na sexta, havia um pacote na porta da casa dela. Sem nome, só com um selo, e no selo um trenozinho.',
+        'Dentro vinham três luvas vermelhas e um bilhete com uma letra toda enroladinha. Ele dizia: “Uma no lugar da que você perdeu. Uma no lugar da que você deu. E uma de reserva, porque eu sei como são essas coisas.”',
+      ] },
+      { title: 'O duende que não sabia embrulhar', note: 'Cantos tortos e uma boa ideia', text: [
+        'Pim era um duende caprichoso, um duende alegre e o pior embrulhador da oficina.',
+        'Os cantos dele saíam tortos. Os laços se desfaziam. Uma vez ele embrulhou um bule, e o bule continuou igualzinho a um bule, só que emburrado.',
+        '“Não faz mal”, disseram os outros duendes, com carinho, e deram a ele o trabalho de varrer os retalhos.',
+        'Pim varria retalhos vermelhos, retalhos dourados e retalhos com arvorezinhas. Dava pena jogar fora. Então, toda noite, ele colava alguns, um no outro.',
+        'Na última noite antes do Natal, o papel acabou. Faltava um presente na mesa comprida, e era o maior de todos.',
+        'Todo mundo olhou para o rolo vazio. Pim foi quietinho até o armário dele e voltou com uma folha larga como a vela de um barco, feita de mil pedacinhos.',
+        'Foram precisos seis duendes para dobrar. Os cantos ficaram tortos. O laço se desfez duas vezes. E era o presente mais lindo que alguém já tinha visto.',
+        'Agora existe mais um trabalho na oficina. Ele se chama Pim, e é o melhor de todos.',
+      ] },
+      { title: 'A carta sem endereço', note: 'Como o correio acha o caminho?', text: [
+        'O correio do Polo Norte abre às seis. Um minuto depois, caiu pela fresta da porta uma carta sem nada escrito na frente.',
+        'Nem nome. Nem rua. Só uma mancha que podia ser de geleia.',
+        'O chefe do correio, um papagaio-do-mar bem velhinho, virou a carta três vezes. “Não dá para entregar uma carta para ninguém”, disse ele, e abriu o envelope.',
+        'Dizia assim: “Olá, alguém. Eu estou bem. Só queria saber se tem alguém aí.”',
+        'O papagaio-do-mar se sentou. Depois pegou sua melhor caneta e escreveu: “Olá, você. Tem alguém, sim.”',
+        'Ele não sabia para onde mandar a resposta, então fez cem cópias e pôs uma em cada saco de cartas que saía para o mundo.',
+        'É por isso que, se você olhar com atenção o pé de um cartão de Natal, embaixo de todos os nomes, às vezes tem uma manchinha que parece geleia.',
+      ] },
+    ],
+  },
+
+  wishes: {
+    copy: 'Copiar', copied: 'Copiado', share: 'Compartilhar',
+    groups: [
+      { label: 'Família', lines: [
+        'Lar é onde a gente queima biscoito em família.',
+        'A mesma mesa, as mesmas piadas, o melhor dia do ano.',
+        'Eu só queria todo mundo na mesma sala.',
+        'Que o dia tenha barulho, abraço e sobra para amanhã.',
+        'Da nossa casa bagunçada para a sua, feliz Natal.',
+        'Todo ano ao seu lado tem um pouco de mágica.',
+      ] },
+      { label: 'Amigos', lines: [
+        'Você é a parte boa de todos os anos.',
+        'Que o pisca-pisca desembarace de primeira.',
+        'Desejo sonecas, petiscos e nenhum despertador.',
+        'Mais um ano com você. Presente melhor não há.',
+        'Feliz Natal de quem mais apronta com você.',
+        'Guarde um lugar para mim e a última rabanada.',
+      ] },
+      { label: 'Longe', lines: [
+        'São muitos quilômetros, mas o abraço já está a caminho.',
+        'As estrelas daí são as mesmas daqui. Dê um tchauzinho.',
+        'Sua meia continua pendurada aqui.',
+        'Ano que vem, no mesmo sofá.',
+        'Que saudade hoje. Seu prato está guardado.',
+      ] },
+      { label: 'Ano-Novo', lines: [
+        'Um brinde aos dias simples e bons, e que sejam muitos.',
+        'Calendário novo, as mesmas pessoas queridas.',
+        'Que o ano novo seja gentil com você.',
+        'Manhãs calmas, boas notícias e pé quente. Feliz Ano-Novo.',
+      ] },
+    ],
+  },
+
+  wallpapers: {
+    one: (n) => `Papel de parede ${n}`, preview: 'Prévia do papel de parede', working: 'Um instante', set: 'Usar como fundo',
+    failed: 'Não deu certo',
+  },
+
+  editor: {
+    failed: 'Não deu para abrir este modelo.', goBack: 'Voltar', opening: 'Abrindo o modelo',
+    start: 'Com carinho, de todos nós',
+    leave: 'Sair sem salvar?', leaveNote: 'Suas alterações vão se perder.', keepEditing: 'Continuar editando', leaveYes: 'Sair',
+    cameraOff: 'A câmera está desativada', cameraOffNote: 'Permita a câmera para este app nas configurações do aparelho ou escolha uma foto.',
+    badPhoto: 'Essa foto não abriu', badPhotoNote: 'Tente outra, por favor.',
+    needPhoto: 'Ponha uma foto primeiro', needPhotoNote: 'Este modelo tem um espaço para ela.', notNow: 'Agora não', choose: 'Escolher uma foto',
+    notSaved: 'O cartão não foi salvo', notSavedNote: 'Talvez o aparelho esteja sem espaço. Nada do cartão se perdeu, então você pode tentar de novo.',
+    save: 'Salvar', saving: 'Salvando',
+    letter: 'Carta', photoCard: 'Cartão com foto', card: 'Cartão',
+    tools: { photo: 'Foto', letter: 'Carta', message: 'Mensagem', filter: 'Filtro', stickers: 'Adesivos', text: 'Texto', design: 'Modelo' },
+    canvas: 'Seu cartão', canvasSelected: 'Seu cartão. Um enfeite está selecionado',
+    move: { left: 'Mover para a esquerda', right: 'Mover para a direita', up: 'Mover para cima', down: 'Mover para baixo' },
+    edit: 'Editar texto', smaller: 'Diminuir', larger: 'Aumentar', turnLeft: 'Girar à esquerda', turnRight: 'Girar à direita', mirror: 'Espelhar',
+    front: 'Trazer para a frente', remove: 'Remover', done: 'Pronto', otherPhoto: 'Escolher outra foto', takePhoto: 'Tirar uma foto',
+    packs: { decor: 'Enfeites', words: 'Palavras', dress: 'Fantasias', fun: 'Diversão' },
+    sticker: (pack, n) => `${pack}, adesivo ${n}`,
+    design: (n) => `Modelo ${n}`,
+    filters: { none: 'Original', fire: 'Lareira', frost: 'Geada', rosy: 'Rosado', album: 'Álbum', cocoa: 'Cacau', coal: 'Carvão', bright: 'Vivo' },
+  },
+  sheet: {
+    letter: 'Sua carta', message: 'Sua mensagem', text: 'Texto',
+    close: 'Fechar sem alterar', done: 'Pronto', write: 'Escreva aqui', lettering: 'Letra', ink: 'Tinta', from: 'Começar com',
+    toSanta: 'Uma carta ao Papai Noel', fromSanta: 'Uma resposta do Papai Noel',
+    inks: { navy: 'Azul-marinho', white: 'Branco', red: 'Vermelho', green: 'Verde', gold: 'Dourado', blue: 'Azul', brown: 'Marrom' },
+  },
+  letters: {
+    toSanta: 'Querido Papai Noel,\n\nMeu nome é {name} e minha cidade é {town}.\n\nEste ano eu \n\nNo Natal eu adoraria ganhar \n\nE para outra pessoa eu desejo \n\nMande um oi para as renas por mim.\n\nCom carinho, {name}',
+    fromSanta: 'Olá, {name},\n\nSua carta chegou ao Polo Norte hoje de manhã, com as pontinhas um pouco congeladas. Li duas vezes.\n\nOs duendes estão ocupados, as renas estão treinando o pouso, e {town} está no meu mapa com um alfinete vermelho.\n\nCuidem uns dos outros e deixem a luz da varanda acesa.\n\nCom carinho,\nPapai Noel',
+  },
+
+  view: {
+    deleted: 'Este aqui foi excluído.', ready: 'Pronto para o correio', picture: 'Sua imagem salva',
+    delete: 'Excluir', deleteAsk: 'Excluir esta imagem?', deleteNote: 'Ela some deste app. As cópias na sua galeria continuam lá.', keep: 'Manter',
+    noAccess: 'Sem acesso às suas fotos', noAccessNote: 'Permita o acesso para este app nas configurações do aparelho.',
+    send: 'Enviar', gallery: 'Salvar na galeria', inGallery: 'Na sua galeria', wallpaper: 'Papel de parede',
+  },
+
+  settings: {
+    title: 'Configurações', language: 'Idioma',
+    name: 'Nome da criança', firstName: 'Primeiro nome', town: 'Sua cidade', townHint: 'Cidade', note: 'Usados nas ligações, no papo e nas cartas. Nunca saem deste aparelho',
+    voice: 'Voz do Papai Noel', voiceNote: 'O Papai Noel fala com a voz de leitura do seu aparelho, por isso soa um pouco diferente em cada um. Se não ouvir nada, aumente o volume de mídia.',
+    hear: 'Ouvir', sample: 'Ho ho ho! Olá, {name}, aqui é o Papai Noel.',
+    parents: 'Para os pais',
+    parentsNote: 'Tudo o que o Papai Noel diz nas ligações e no papo foi escrito com antecedência. Não há ninguém do outro lado, e nada do que a criança escreve, fala ou fotografa é enviado a lugar nenhum. As imagens só saem do aparelho quando você as compartilha.',
+    adsNote: 'O app mostra alguns anúncios do Google. Eles são configurados para crianças e não são escolhidos pelos interesses da criança. Para enviar um anúncio, o Google recebe dados do aparelho, como o endereço dele na internet. Um anúncio de tela cheia nunca interrompe uma ligação.',
+    thanks: 'Agradecimentos', thanksNote: 'Tabler Icons, licença MIT. Formas do mapa: Natural Earth, domínio público. Letras: Google Fonts, SIL Open Font Licence.',
+    version: (v) => `Versão ${v}`,
+  },
+};

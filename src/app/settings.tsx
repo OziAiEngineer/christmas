@@ -1,9 +1,10 @@
 import Constants from 'expo-constants';
-import { StyleSheet, TextInput, View } from 'react-native';
-import { Button, Page, Txt } from '../components/ui';
-import { fill } from '../data/santa';
+import { router } from 'expo-router';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Button, Icon, Page, Txt } from '../components/ui';
+import { LANG, T } from '../lib/lang';
 import { hush, say } from '../lib/say';
-import { getState, setState, useStore } from '../lib/store';
+import { named, setState, useStore } from '../lib/store';
 import { C, F, R } from '../theme';
 
 export default function Settings() {
@@ -15,28 +16,35 @@ export default function Settings() {
     </View>
   );
   return (
-    <Page title="Settings">
+    <Page title={T.settings.title}>
+      <Pressable accessibilityRole="button" onPress={() => router.push('/language')} style={({ pressed }) => [s.language, pressed && { backgroundColor: C.raised }]}>
+        <Txt v="label" style={{ flex: 1 }}>{T.settings.language}</Txt>
+        <Txt>{LANG.name}</Txt>
+        <Icon name="chevron-right" color={C.muted} />
+      </Pressable>
       <View style={{ gap: 20 }}>
-        {field('Child’s name', name, 'First name', (v) => setState({ name: v }))}
-        {field('Home town', town, 'Town or city', (v) => setState({ town: v }))}
-        <Txt v="small">Used on calls, in chat and in letters. It never leaves this phone</Txt>
+        {field(T.settings.name, name, T.settings.firstName, (v) => setState({ name: v }))}
+        {field(T.settings.town, town, T.settings.townHint, (v) => setState({ town: v }))}
+        <Txt v="small">{T.settings.note}</Txt>
       </View>
 
-      <Txt v="heading" style={s.head}>Santa’s voice</Txt>
-      <Txt>Santa speaks with your phone’s own reading voice, so he sounds a little different on every phone. If you hear nothing, turn up the media volume.</Txt>
-      <Button label="Hear him" icon="volume" tone="quiet" style={{ alignSelf: 'flex-start', marginTop: 12 }} onPress={() => { hush(); say(fill('Ho ho ho! Hello {name}, this is Santa.', getState())); }} />
+      <Txt v="heading" style={s.head}>{T.settings.voice}</Txt>
+      <Txt>{T.settings.voiceNote}</Txt>
+      <Button label={T.settings.hear} icon="volume" tone="quiet" style={{ alignSelf: 'flex-start', marginTop: 12 }} onPress={() => { hush(); say(named(T.settings.sample)); }} />
 
-      <Txt v="heading" style={s.head}>For parents</Txt>
-      <Txt>Everything Santa says on calls and in chat was written in advance. Nobody is on the other end, and nothing your child types, says or photographs is sent anywhere. Pictures leave the phone only when you share them.</Txt>
+      <Txt v="heading" style={s.head}>{T.settings.parents}</Txt>
+      <Txt>{T.settings.parentsNote}</Txt>
+      <Txt style={{ marginTop: 12 }}>{T.settings.adsNote}</Txt>
 
-      <Txt v="heading" style={s.head}>Thanks to</Txt>
-      <Txt v="small">Tabler Icons, MIT licence. Map shapes by Natural Earth, public domain. Lettering from Google Fonts, SIL Open Font Licence.</Txt>
-      <Txt v="small" style={{ marginTop: 12 }}>Version {Constants.expoConfig?.version}</Txt>
+      <Txt v="heading" style={s.head}>{T.settings.thanks}</Txt>
+      <Txt v="small">{T.settings.thanksNote}</Txt>
+      <Txt v="small" style={{ marginTop: 12 }}>{T.settings.version(Constants.expoConfig?.version ?? '')}</Txt>
     </Page>
   );
 }
 
 const s = StyleSheet.create({
-  input: { minHeight: 52, backgroundColor: C.card, borderWidth: 1, borderColor: C.muted, borderRadius: R.control, paddingHorizontal: 16, fontFamily: F.body, fontSize: 18, color: C.ink },
+  input: { minHeight: 52, backgroundColor: C.card, borderWidth: 1, borderColor: C.muted, borderRadius: R.control, paddingHorizontal: 16, ...F.body, fontSize: 18, color: C.ink },
+  language: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 56, paddingHorizontal: 16, marginBottom: 28, backgroundColor: C.card, borderRadius: R.card },
   head: { marginTop: 32, marginBottom: 8 },
 });

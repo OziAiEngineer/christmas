@@ -1,6 +1,7 @@
 import * as Notifications from 'expo-notifications';
 import { AndroidImportance } from 'expo-notifications';
 import { Platform } from 'react-native';
+import { T } from './lang';
 import { getState, setState, type CallPlan } from './store';
 
 const CHANNEL = 'santa-calls';
@@ -17,12 +18,12 @@ export async function planCall(plan: Omit<CallPlan, 'notificationId'>): Promise<
   if (later && Platform.OS !== 'web') {
     if (Platform.OS === 'android') {
       await Notifications.setNotificationChannelAsync(CHANNEL, {
-        name: 'Santa calls', importance: AndroidImportance.MAX, sound: 'jingle_bells.mp3', vibrationPattern: [0, 600, 400, 600],
+        name: T.call.channel, importance: AndroidImportance.MAX, sound: 'jingle_bells.mp3', vibrationPattern: [0, 600, 400, 600],
       });
     }
     if ((await Notifications.requestPermissionsAsync()).granted) {
       notificationId = await Notifications.scheduleNotificationAsync({
-        content: { title: 'Santa is calling', body: 'Tap to answer', sound: 'jingle_bells.mp3', data: { call: true } },
+        content: { title: T.call.calling, body: T.call.tap, sound: 'jingle_bells.mp3', data: { call: true } },
         trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: plan.at, channelId: CHANNEL },
       });
     }

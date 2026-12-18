@@ -1,7 +1,7 @@
 import { type ReactNode } from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, Defs, G, Path, Text as SvgText, TextPath } from 'react-native-svg';
-import { C, F } from '../theme';
+import { C } from '../theme';
 
 /** The outline of a postage stamp: a rectangle with half-round bites along every edge. */
 export function perforated(w: number, h: number, pitch = 10, r = 3) {
@@ -28,9 +28,11 @@ export function Stamp({ width, height, margin = 8, children, style }: { width: n
   );
 }
 
+const LETTERS = 'Figtree_600SemiBold';
 /** The cancellation mark that goes over a stamp. */
 export function Postmark({ size = 88, date, color = C.ink, opacity = 0.75 }: { size?: number; date: Date; color?: string; opacity?: number }) {
   const day = String(date.getDate());
+  // Part of the picture, like the words round the edge, so it stays the same in every language.
   const month = date.toLocaleDateString('en-GB', { month: 'short' });
   const wave = (y: number) => `M98 ${y}q8 -6 16 0t16 0t16 0t16 0`;
   return (
@@ -45,10 +47,10 @@ export function Postmark({ size = 88, date, color = C.ink, opacity = 0.75 }: { s
         <Path id="under" d="M10.5 50a39.5 39.5 0 0 0 79 0" />
       </Defs>
       <G fill={color} opacity={opacity}>
-        <SvgText fontFamily={F.strong} fontSize={10.5} letterSpacing={1.2} textAnchor="middle"><TextPath href="#over" startOffset="50%">NORTH POLE</TextPath></SvgText>
-        <SvgText fontFamily={F.strong} fontSize={9} letterSpacing={1} textAnchor="middle"><TextPath href="#under" startOffset="50%">SLEIGH POST</TextPath></SvgText>
-        <SvgText fontFamily={F.display} fontSize={22} x={50} y={54} textAnchor="middle">{day}</SvgText>
-        <SvgText fontFamily={F.strong} fontSize={10} x={50} y={66} textAnchor="middle">{month}</SvgText>
+        <SvgText fontFamily={LETTERS} fontSize={10.5} letterSpacing={1.2} textAnchor="middle"><TextPath href="#over" startOffset="50%">NORTH POLE</TextPath></SvgText>
+        <SvgText fontFamily={LETTERS} fontSize={9} letterSpacing={1} textAnchor="middle"><TextPath href="#under" startOffset="50%">SANTA MAIL</TextPath></SvgText>
+        <SvgText fontFamily="BricolageGrotesque_600SemiBold" fontSize={22} x={50} y={54} textAnchor="middle">{day}</SvgText>
+        <SvgText fontFamily={LETTERS} fontSize={10} x={50} y={66} textAnchor="middle">{month}</SvgText>
       </G>
     </Svg>
   );

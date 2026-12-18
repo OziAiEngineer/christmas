@@ -5,9 +5,9 @@ import { useEffect, useState } from 'react';
 import { BackHandler, Platform, Pressable, StyleSheet, Vibration, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { StatusBar } from 'expo-status-bar';
-import { Icon, Txt, type IconName } from '../components/ui';
+import { Bars, Icon, Txt, type IconName } from '../components/ui';
 import { cancelCall } from '../lib/calls';
+import { T } from '../lib/lang';
 import { getState } from '../lib/store';
 import { C } from '../theme';
 
@@ -36,16 +36,16 @@ export default function Ring() {
   };
   return (
     <View style={[s.page, { paddingTop: top + 56, paddingBottom: bottom + 48 }]}>
-      <StatusBar style="light" />
+      <Bars style="light" />
       <View style={{ alignItems: 'center', gap: 4 }}>
-        <Txt color={C.onNight2}>{plan.video ? 'Video call from' : 'Call from'}</Txt>
-        <Txt v="hero" color={C.onNight} style={{ fontSize: 40, lineHeight: 46 }}>Santa Claus</Txt>
-        <Txt color={C.onNight2}>North Pole</Txt>
+        <Txt color={C.onNight2}>{plan.video ? T.phone.videoFrom : T.phone.from}</Txt>
+        <Txt v="hero" color={C.onNight} style={{ fontSize: 40, lineHeight: 46, textAlign: 'center' }}>{T.santaClaus}</Txt>
+        <Txt color={C.onNight2}>{T.northPole}</Txt>
       </View>
       <LottieView source={require('../../assets/media/calling.json')} autoPlay={!still} loop style={{ width: 260, height: 260 }} />
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignSelf: 'stretch', maxWidth: 360, marginHorizontal: 'auto', width: '100%' }}>
-        <RoundButton name="phone-off" label="Decline" color="#D23B32" onPress={leave} />
-        <RoundButton name={plan.video ? 'video' : 'phone'} label="Answer" color={C.good} onPress={answer} />
+        <RoundButton name="phone-off" label={T.phone.decline} color="#D23B32" onPress={leave} />
+        <RoundButton name={plan.video ? 'video' : 'phone'} label={T.phone.answer} color={C.good} onPress={answer} />
       </View>
     </View>
   );

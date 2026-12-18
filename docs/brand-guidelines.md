@@ -1,4 +1,4 @@
-# Sleigh Post brand guidelines
+# Santa Call & Christmas Cards brand guidelines
 
 **Product.** A family app for December: make photo cards, write letters, get a call from Santa, follow the sleigh.
 **Character.** Handmade, postal, a little mischievous.
@@ -22,6 +22,7 @@ Red never fills a background except on the app icon and splash. The illustration
 ## Type
 
 Bricolage Grotesque 600 for titles, Figtree 400 to 600 for everything else. Caveat is handwriting: only for words a person or Santa "wrote".
+These fonts have Latin letters only. Arabic, Urdu, Hindi, Japanese, Chinese, Korean and Russian use the device's own font at the same sizes and weights, without tighter letter spacing.
 
 ## Voice
 

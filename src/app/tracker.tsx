@@ -1,13 +1,12 @@
 import { Canvas, Circle, Group, Image, Path, Rect, Skia, useImage } from '@shopify/react-native-skia';
-import { StatusBar } from 'expo-status-bar';
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Easing, useDerivedValue, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRedrawnCanvas } from '../components/artwork';
-import { Button, IconButton, TopBar, Txt } from '../components/ui';
+import { Bars, Button, IconButton, TopBar, Txt } from '../components/ui';
 import { LAND } from '../data/land';
-import { duration } from '../lib/christmas';
+import { clock, dayOf, duration, stopName, T } from '../lib/lang';
 import { flight, nearestStop, NORTH_POLE, sleighAt, STOPS } from '../lib/sleigh';
 import { C, GUTTER, MAX_W, R } from '../theme';
 
@@ -45,37 +44,36 @@ export default function Tracker() {
     const i = Math.min(STOPS.length - 1, Math.max(0, (flying ? sleigh.index : 0) - 1 + by));
     setPractice({ t: times[i] + 1000, playing: false });
   };
-  const clock = (ms: number) => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
   return (
     <View style={{ flex: 1, backgroundColor: C.night }}>
-      <StatusBar style="light" />
-      <TopBar title="Follow the sleigh" dark />
-      <View style={{ flex: 1 }} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
-        accessible accessibilityLabel={flying ? `Map. Santa is heading for ${sleigh.next?.name ?? 'home'}` : 'Map. Santa is at the North Pole'}>
+      <Bars style="light" />
+      <TopBar title={T.tracker.title} dark />
+      <View style={{ flex: 1, overflow: 'hidden' /* see useRedrawnCanvas */ }} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
+        accessible accessibilityLabel={flying ? T.tracker.mapTo(sleigh.next ? stopName(sleigh.next) : T.tracker.home) : T.tracker.mapHome}>
         {box.w > 0 && <Sky w={box.w} h={box.h} lat={here.lat} lon={here.lon} visited={visited} smooth={practice ? TICK : 900} />}
-        {practice && <View style={s.badge}><Txt v="small" color={C.night}>Practice flight</Txt></View>}
+        {practice && <View style={s.badge}><Txt v="small" color={C.night}>{T.tracker.practice}</Txt></View>}
       </View>
       <View style={[s.panel, { paddingBottom: bottom + 20 }]}>
         <View style={{ gap: 2 }}>
-          <Txt v="title" color={C.onNight}>{!flying ? 'Santa is at the North Pole' : sleigh.next ? `Next stop, ${sleigh.next.name}` : 'Heading home'}</Txt>
+          <Txt v="title" color={C.onNight}>{!flying ? T.tracker.atPole : sleigh.next ? T.tracker.next(stopName(sleigh.next)) : T.tracker.heading}</Txt>
           <Txt color={C.onNight2} style={{ fontVariant: ['tabular-nums'] }}>
-            {!flying ? `Take-off in ${duration(sleigh.leavesAt - t)}` : `${sleigh.from ? `Just left ${sleigh.from.name}` : 'Just took off'}. Landing in ${duration(sleigh.nextAt - t)}`}
+            {!flying ? T.home.takeOff(duration(sleigh.leavesAt - t)) : `${sleigh.from ? T.tracker.left(stopName(sleigh.from)) : T.tracker.tookOff}\n${T.home.landing(duration(sleigh.nextAt - t))}`}
           </Txt>
         </View>
         <View style={s.facts}>
-          <Fact label="Stops visited" value={`${visited} of ${STOPS.length}`} />
-          <Fact label={`Near you (${home.name})`} value={`25 Dec, ${clock(homeAt)}`} />
+          <Fact label={T.tracker.visited} value={T.tracker.of(visited, STOPS.length)} />
+          <Fact label={T.tracker.near(stopName(home))} value={`${dayOf(new Date(homeAt), 'short')}, ${clock(homeAt)}`} />
         </View>
         {practice ? (
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <IconButton name="player-skip-back" label="Previous stop" color={C.onNight} bg={C.nightRaised} onPress={() => jump(-1)} />
-            <IconButton name={practice.playing ? 'player-pause' : 'player-play'} label={practice.playing ? 'Pause' : 'Play'} color={C.onNight} bg={C.nightRaised} onPress={() => setPractice({ ...practice, playing: !practice.playing })} />
-            <IconButton name="player-skip-forward" label="Next stop" color={C.onNight} bg={C.nightRaised} onPress={() => jump(1)} />
-            <Button label="Back to now" tone="night" style={{ flex: 1 }} onPress={() => setPractice(null)} />
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, direction: 'ltr' /* like any player */ }}>
+            <IconButton name="player-skip-back" label={T.tracker.prev} color={C.onNight} bg={C.nightRaised} onPress={() => jump(-1)} />
+            <IconButton name={practice.playing ? 'player-pause' : 'player-play'} label={practice.playing ? T.tracker.pause : T.tracker.play} color={C.onNight} bg={C.nightRaised} onPress={() => setPractice({ ...practice, playing: !practice.playing })} />
+            <IconButton name="player-skip-forward" label={T.tracker.forward} color={C.onNight} bg={C.nightRaised} onPress={() => jump(1)} />
+            <Button label={T.tracker.now} tone="night" style={{ flex: 1 }} onPress={() => setPractice(null)} />
           </View>
         ) : (
-          <Button label="Watch a practice flight" icon="player-play" tone="night" onPress={() => setPractice({ t: start, playing: true })} />
+          <Button label={T.tracker.watch} icon="player-play" tone="night" onPress={() => setPractice({ t: start, playing: true })} />
         )}
       </View>
     </View>

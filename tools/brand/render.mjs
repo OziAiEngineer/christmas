@@ -1,5 +1,5 @@
 // Draws the app icon set and the Play Store banner. Needs Playwright and Chrome, which the app itself does not use:
-//   npx -y -p playwright node tools/brand/render.mjs
+//   npm i --no-save playwright && node tools/brand/render.mjs
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -35,7 +35,7 @@ async function shoot(html, w, h, file, transparent = true) {
   console.log(file);
 }
 await shoot(svg(1024, 1.28, stamp + mark, solid), 1024, 1024, 'assets/icon.png', false);
-await shoot(svg(512, 1.28, stamp + mark, solid), 512, 512, 'store/icon-512.png', false);
+for (const px of [512, 114]) await shoot(svg(px, 1.28, stamp + mark, solid), px, px, `store/icon-${px}.png`); // Amazon wants both
 await shoot(svg(1024, 0.86, stamp + mark), 1024, 1024, 'assets/android-icon-foreground.png'); // inside Android's 66% safe circle
 await shoot(svg(1024, 0.86, mono), 1024, 1024, 'assets/android-icon-monochrome.png');
 await shoot(svg(96, 1.6, mono), 96, 96, 'assets/notification-icon.png');

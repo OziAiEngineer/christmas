@@ -1,16 +1,16 @@
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
 import LottieView from 'lottie-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { BackHandler, StyleSheet, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button, Txt } from '../components/ui';
-import { fill, TOPICS, type TopicId } from '../data/santa';
+import { Bars, Button, Txt } from '../components/ui';
+import { T } from '../lib/lang';
 import { hush, say } from '../lib/say';
-import { getState } from '../lib/store';
+import { named, type TopicId } from '../lib/store';
+import { asks } from '../lib/words';
 import { C, R } from '../theme';
 import { RoundButton } from './ring';
 
@@ -20,7 +20,7 @@ const LISTEN_MS = 7000;
 export default function Talk() {
   const { topic, video } = useLocalSearchParams<{ topic: TopicId; video: string }>();
   const isVideo = video === '1';
-  const [lines] = useState(() => (TOPICS.find((t) => t.id === topic) ?? TOPICS[0]).lines.map((l) => fill(l, getState())));
+  const [lines] = useState(() => (T.topics[topic] ?? T.topics.hello).lines.map(named));
   const [at, setAt] = useState(0);
   const [spoken, setSpoken] = useState(-1);
   const [seconds, setSeconds] = useState(0);
@@ -49,15 +49,15 @@ export default function Talk() {
     say(lines[at]).then(() => {
       if (!live) return;
       setSpoken(at);
-      timer = setTimeout(() => next.current(), lines[at].includes('?') ? LISTEN_MS : 900);
+      timer = setTimeout(() => next.current(), asks(lines[at]) ? LISTEN_MS : 900);
     });
     return () => { live = false; clearTimeout(timer); };
   }, [at, over, lines]);
 
-  const asking = !over && !talking && lines[at].includes('?');
+  const asking = !over && !talking && asks(lines[at]);
   return (
     <View style={{ flex: 1, backgroundColor: isVideo ? '#AED7D5' : C.night }}>
-      <StatusBar style={isVideo ? 'dark' : 'light'} />
+      <Bars style={isVideo ? 'dark' : 'light'} />
       {isVideo && (
         <>
           <Image source={require('../../assets/art/letter/03.webp')} style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '45%' }} contentFit="cover" contentPosition="bottom" />
@@ -65,8 +65,8 @@ export default function Talk() {
         </>
       )}
       <View style={{ paddingTop: top + (isVideo ? 16 : 56), paddingHorizontal: 24, alignItems: isVideo ? 'flex-start' : 'center' }}>
-        <Txt v="title" color={isVideo ? C.ink : C.onNight}>Santa Claus</Txt>
-        <Txt color={isVideo ? C.ink : C.onNight2} style={{ fontVariant: ['tabular-nums'] }}>{over ? 'Call ended' : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`}</Txt>
+        <Txt v="title" color={isVideo ? C.ink : C.onNight}>{T.santaClaus}</Txt>
+        <Txt color={isVideo ? C.ink : C.onNight2} style={{ fontVariant: ['tabular-nums'] }}>{over ? T.phone.ended : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`}</Txt>
       </View>
       {!isVideo && (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
@@ -81,10 +81,10 @@ export default function Talk() {
       )}
       <View style={[s.foot, { paddingBottom: bottom + 28 }]}>
         <View style={s.caption} accessibilityLiveRegion="polite">
-          <Txt color={C.onNight} style={{ fontSize: 18, lineHeight: 26 }}>{over ? 'Merry Christmas!' : lines[at]}</Txt>
-          {asking && <Button label="Your turn. Tap when you have answered" tone="night" icon="microphone" onPress={() => next.current()} style={{ marginTop: 12 }} />}
+          <Txt color={C.onNight} style={{ fontSize: 18, lineHeight: 26 }}>{over ? T.phone.bye : lines[at]}</Txt>
+          {asking && <Button label={T.phone.yourTurn} tone="night" icon="microphone" onPress={() => next.current()} style={{ marginTop: 12 }} />}
         </View>
-        <RoundButton name="phone-off" label="Hang up" color="#D23B32" onPress={hangUp} size={68} labelColor={isVideo ? C.ink : C.onNight} />
+        <RoundButton name="phone-off" label={T.phone.hangUp} color="#D23B32" onPress={hangUp} size={68} labelColor={isVideo ? C.ink : C.onNight} />
       </View>
     </View>
   );

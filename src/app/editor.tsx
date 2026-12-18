@@ -12,17 +12,19 @@ import {
   type Doc, type FilterId, type Layer, type Placed, type Writing,
 } from '../components/artwork';
 import { Button, Chips, goBack, Icon, IconButton, thud, tick, TopBar, Txt, type IconName } from '../components/ui';
+import { showAd } from '../components/ads';
 import { WriteSheet } from '../components/write-sheet';
 import { STICKERS, TEMPLATES, type Sticker, type StickerPack, type Template } from '../data/art';
-import { fillLetter, LETTERS } from '../data/santa';
-import { ALL_WISHES } from '../data/wishes';
+import { T } from '../lib/lang';
 import { save } from '../lib/saved';
 import { useStore } from '../lib/store';
+import { fillLetter } from '../lib/words';
 import { C, R } from '../theme';
 import { TemplateArt } from './(tabs)/make';
 
 type Panel = 'photo' | 'filter' | 'stickers' | 'design' | null;
-const PACKS: { id: StickerPack; label: string }[] = [{ id: 'decor', label: 'Decorations' }, { id: 'words', label: 'Words' }, { id: 'dress', label: 'Dress up' }, { id: 'fun', label: 'Fun' }];
+const PACKS = (['decor', 'words', 'dress', 'fun'] as const).map((id) => ({ id, label: T.editor.packs[id] }));
+const IDEAS = T.wishes.groups.slice(0, 2).flatMap((g) => g.lines).map((t) => ({ label: t, text: t }));
 let counter = 0;
 
 export default function EditorRoute() {
@@ -32,8 +34,8 @@ export default function EditorRoute() {
   const [art, setArt] = useState<SkImage | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => { loadImage(first.src).then((i) => (i ? setArt(i) : setFailed(true)), () => setFailed(true)); }, [first]);
-  if (failed) return <Center><Txt>This design could not be opened.</Txt><Button label="Go back" onPress={goBack} /></Center>;
-  if (!art || !fonts) return <Center><ActivityIndicator color={C.red} accessibilityLabel="Opening the design" /></Center>;
+  if (failed) return <Center><Txt>{T.editor.failed}</Txt><Button label={T.editor.goBack} onPress={goBack} /></Center>;
+  if (!art || !fonts) return <Center><ActivityIndicator color={C.red} accessibilityLabel={T.editor.opening} /></Center>;
   return <Editor first={first} firstArt={art} fonts={fonts} text={params.text} />;
 }
 const Center = ({ children }: { children: React.ReactNode }) => <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16, backgroundColor: C.page }}>{children}</View>;
@@ -49,7 +51,7 @@ function Editor({ first, firstArt, fonts, text }: { first: Template; firstArt: S
   const [filter, setFilter] = useState<FilterId>('none');
   const [layers, setLayers] = useState<Layer[]>([]);
   const [writing, setWriting] = useState<Writing>({
-    text: text ?? (letter ? fillLetter(LETTERS.toSanta, who) : 'With love from all of us'), font: 'Caveat', color: first.lightInk ? '#FFFFFF' : '#14213D',
+    text: text ?? (letter ? fillLetter(T.letters.toSanta, who) : T.editor.start), font: 'Caveat', color: first.lightInk ? '#FFFFFF' : '#14213D',
   });
   const [activeId, setActiveId] = useState<string | null>(null);
   const [panel, setPanel] = useState<Panel>(null);
@@ -68,9 +70,9 @@ function Editor({ first, firstArt, fonts, text }: { first: Template; firstArt: S
   const active = layers.find((l) => l.id === activeId) ?? null;
 
   usePreventRemove(dirty && !busy, () => {
-    Alert.alert('Leave without saving?', 'Your changes will be lost.', [
-      { text: 'Keep editing', style: 'cancel' },
-      { text: 'Leave', style: 'destructive', onPress: () => { setDirty(false); setTimeout(goBack, 0); } },
+    Alert.alert(T.editor.leave, T.editor.leaveNote, [
+      { text: T.editor.keepEditing, style: 'cancel' },
+      { text: T.editor.leaveYes, style: 'destructive', onPress: () => { setDirty(false); setTimeout(goBack, 0); } },
     ]);
   });
 
@@ -107,7 +109,7 @@ function Editor({ first, firstArt, fonts, text }: { first: Template; firstArt: S
   async function pickPhoto(camera = false) {
     try {
       if (camera && !(await ImagePicker.requestCameraPermissionsAsync()).granted) {
-        Alert.alert('The camera is switched off', 'Allow the camera for Sleigh Post in your phone’s settings, or choose a photo instead.');
+        Alert.alert(T.editor.cameraOff, T.editor.cameraOffNote);
         return;
       }
       const shot = await (camera ? ImagePicker.launchCameraAsync({ mediaTypes: ['images'] }) : ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'] }));
@@ -127,7 +129,7 @@ function Editor({ first, firstArt, fonts, text }: { first: Template; firstArt: S
         addLayer({ kind: 'image', snapshot: true, id: `p${++counter}`, image, w: image.width() * s, h: image.height() * s, at: spot() });
       }
     } catch {
-      Alert.alert('That photo did not open', 'Please try a different one.');
+      Alert.alert(T.editor.badPhoto, T.editor.badPhotoNote);
     }
   }
 
@@ -159,40 +161,41 @@ function Editor({ first, firstArt, fonts, text }: { first: Template; firstArt: S
   }
 
   async function finish() {
-    if (photoFirst && !photo) { Alert.alert('Add a photo first', 'This design has an opening for one.', [{ text: 'Not now', style: 'cancel' }, { text: 'Choose a photo', onPress: () => pickPhoto() }]); return; }
+    if (photoFirst && !photo) { Alert.alert(T.editor.needPhoto, T.editor.needPhotoNote, [{ text: T.editor.notNow, style: 'cancel' }, { text: T.editor.choose, onPress: () => pickPhoto() }]); return; }
     setBusy(true);
     try {
       const name = await save(await renderDoc(doc), template.kind);
       setDirty(false);
+      showAd('interstitial'); // the card is already safe on disk
       router.replace({ pathname: '/view', params: { name, fresh: '1' } });
     } catch {
       setBusy(false);
-      Alert.alert('The card was not saved', 'Your phone may be out of space. Nothing on the card has been lost, so you can try again.');
+      Alert.alert(T.editor.notSaved, T.editor.notSavedNote);
     }
   }
 
   const tools: { id: string; icon: IconName; label: string; on?: boolean; go: () => void }[] = [
     photoFirst
-      ? { id: 'photo', icon: 'photo', label: 'Photo', on: panel === 'photo', go: () => (photo ? setPanel(panel === 'photo' ? null : 'photo') : pickPhoto()) }
-      : { id: 'message', icon: 'pencil', label: letter ? 'Letter' : 'Message', go: () => setSheet('body') },
-    ...(photoFirst ? [] : [{ id: 'photo', icon: 'photo-plus' as const, label: 'Photo', go: () => pickPhoto() }]),
-    { id: 'filter', icon: 'color-filter', label: 'Filter', on: panel === 'filter', go: () => setPanel(panel === 'filter' ? null : 'filter') },
-    { id: 'stickers', icon: 'sticker', label: 'Stickers', on: panel === 'stickers', go: () => setPanel(panel === 'stickers' ? null : 'stickers') },
-    { id: 'text', icon: 'typography', label: 'Text', go: () => setSheet({ layer: null }) },
-    { id: 'design', icon: 'cards', label: 'Design', on: panel === 'design', go: () => setPanel(panel === 'design' ? null : 'design') },
+      ? { id: 'photo', icon: 'photo', label: T.editor.tools.photo, on: panel === 'photo', go: () => (photo ? setPanel(panel === 'photo' ? null : 'photo') : pickPhoto()) }
+      : { id: 'message', icon: 'pencil', label: letter ? T.editor.tools.letter : T.editor.tools.message, go: () => setSheet('body') },
+    ...(photoFirst ? [] : [{ id: 'photo', icon: 'photo-plus' as const, label: T.editor.tools.photo, go: () => pickPhoto() }]),
+    { id: 'filter', icon: 'color-filter', label: T.editor.tools.filter, on: panel === 'filter', go: () => setPanel(panel === 'filter' ? null : 'filter') },
+    { id: 'stickers', icon: 'sticker', label: T.editor.tools.stickers, on: panel === 'stickers', go: () => setPanel(panel === 'stickers' ? null : 'stickers') },
+    { id: 'text', icon: 'typography', label: T.editor.tools.text, go: () => setSheet({ layer: null }) },
+    { id: 'design', icon: 'cards', label: T.editor.tools.design, on: panel === 'design', go: () => setPanel(panel === 'design' ? null : 'design') },
   ];
   // A filter needs a photo to work on.
   const shown = tools.filter((t) => t.id !== 'filter' || doc.photo || layers.some((l) => l.kind === 'image' && l.snapshot));
 
   return (
     <View style={{ flex: 1, backgroundColor: C.page }}>
-      <TopBar title={letter ? 'Letter' : photoFirst ? 'Photo card' : 'Card'} right={<Button label={busy ? 'Saving' : 'Save'} disabled={busy} onPress={finish} style={{ marginRight: 12 }} />} />
+      <TopBar title={letter ? T.editor.letter : photoFirst ? T.editor.photoCard : T.editor.card} right={<Button label={busy ? T.editor.saving : T.editor.save} disabled={busy} onPress={finish} style={{ marginRight: 12 }} />} />
       <View style={{ flex: 1, margin: 16 }} onLayout={(e) => setRoom({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
         {width > 0 && (
-          <View style={{ width, height: Math.round(width * ratio), alignSelf: 'center', marginVertical: 'auto', backgroundColor: C.card }}>
+          <View style={{ width, height: Math.round(width * ratio), alignSelf: 'center', marginVertical: 'auto', backgroundColor: C.card, direction: 'ltr' /* the picture never turns round */ }}>
             <GestureDetector gesture={gestures}>
-              <View style={{ flex: 1 }} collapsable={false} accessible accessibilityLabel={active ? 'Your card. A decoration is selected' : 'Your card'}
-                accessibilityActions={[{ name: 'l', label: 'Move left' }, { name: 'r', label: 'Move right' }, { name: 'u', label: 'Move up' }, { name: 'd', label: 'Move down' }]}
+              <View style={{ flex: 1, overflow: 'hidden' /* see useRedrawnCanvas */ }} collapsable={false} accessible accessibilityLabel={active ? T.editor.canvasSelected : T.editor.canvas}
+                accessibilityActions={[{ name: 'l', label: T.editor.move.left }, { name: 'r', label: T.editor.move.right }, { name: 'u', label: T.editor.move.up }, { name: 'd', label: T.editor.move.down }]}
                 onAccessibilityAction={({ nativeEvent: { actionName: a } }) => nudge(a === 'l' ? -20 : a === 'r' ? 20 : 0, a === 'u' ? -20 : a === 'd' ? 20 : 0)}>
                 <Canvas opaque ref={canvas} style={{ flex: 1 }} pointerEvents="none"><Scene doc={doc} width={width} live activeId={activeId} /></Canvas>
               </View>
@@ -208,25 +211,25 @@ function Editor({ first, firstArt, fonts, text }: { first: Template; firstArt: S
 
       {active ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={s.strip} contentContainerStyle={s.stripIn}>
-          {active.kind === 'text' && <IconButton name="pencil" label="Edit text" onPress={() => setSheet({ layer: active })} />}
-          <IconButton name="zoom-out" label="Smaller" onPress={() => changed(() => zoom(0.88))} />
-          <IconButton name="zoom-in" label="Larger" onPress={() => changed(() => zoom(1.14))} />
-          <IconButton name="rotate" label="Turn left" onPress={() => changed(() => rotate(-Math.PI / 24))} />
-          <IconButton name="rotate-clockwise" label="Turn right" onPress={() => changed(() => rotate(Math.PI / 24))} />
-          {active.kind === 'image' && <IconButton name="flip-horizontal" label="Mirror" onPress={() => changed(flip)} />}
-          <IconButton name="stack-front" label="Bring to front" onPress={() => changed(() => setLayers((all) => [...all.filter((l) => l !== active), active]))} />
-          <IconButton name="trash" label="Remove" color={C.red} onPress={() => changed(() => { setLayers((all) => all.filter((l) => l !== active)); setActiveId(null); })} />
-          <IconButton name="check" label="Done with this" onPress={() => choose(null)} />
+          {active.kind === 'text' && <IconButton name="pencil" label={T.editor.edit} onPress={() => setSheet({ layer: active })} />}
+          <IconButton name="zoom-out" label={T.editor.smaller} onPress={() => changed(() => zoom(0.88))} />
+          <IconButton name="zoom-in" label={T.editor.larger} onPress={() => changed(() => zoom(1.14))} />
+          <IconButton name="rotate" label={T.editor.turnLeft} onPress={() => changed(() => rotate(-Math.PI / 24))} />
+          <IconButton name="rotate-clockwise" label={T.editor.turnRight} onPress={() => changed(() => rotate(Math.PI / 24))} />
+          {active.kind === 'image' && <IconButton name="flip-horizontal" label={T.editor.mirror} onPress={() => changed(flip)} />}
+          <IconButton name="stack-front" label={T.editor.front} onPress={() => changed(() => setLayers((all) => [...all.filter((l) => l !== active), active]))} />
+          <IconButton name="trash" label={T.editor.remove} color={C.red} onPress={() => changed(() => { setLayers((all) => all.filter((l) => l !== active)); setActiveId(null); })} />
+          <IconButton name="check" label={T.editor.done} onPress={() => choose(null)} />
         </ScrollView>
       ) : panel === 'photo' && photo ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={s.strip} contentContainerStyle={s.stripIn}>
-          <IconButton name="photo" label="Choose another photo" onPress={() => pickPhoto()} />
-          <IconButton name="camera" label="Take a photo" onPress={() => pickPhoto(true)} />
-          <IconButton name="zoom-out" label="Smaller" onPress={() => changed(() => zoom(0.92))} />
-          <IconButton name="zoom-in" label="Larger" onPress={() => changed(() => zoom(1.08))} />
-          <IconButton name="rotate" label="Turn left" onPress={() => changed(() => rotate(-Math.PI / 36))} />
-          <IconButton name="rotate-clockwise" label="Turn right" onPress={() => changed(() => rotate(Math.PI / 36))} />
-          <IconButton name="flip-horizontal" label="Mirror" onPress={() => changed(flip)} />
+          <IconButton name="photo" label={T.editor.otherPhoto} onPress={() => pickPhoto()} />
+          <IconButton name="camera" label={T.editor.takePhoto} onPress={() => pickPhoto(true)} />
+          <IconButton name="zoom-out" label={T.editor.smaller} onPress={() => changed(() => zoom(0.92))} />
+          <IconButton name="zoom-in" label={T.editor.larger} onPress={() => changed(() => zoom(1.08))} />
+          <IconButton name="rotate" label={T.editor.turnLeft} onPress={() => changed(() => rotate(-Math.PI / 36))} />
+          <IconButton name="rotate-clockwise" label={T.editor.turnRight} onPress={() => changed(() => rotate(Math.PI / 36))} />
+          <IconButton name="flip-horizontal" label={T.editor.mirror} onPress={() => changed(flip)} />
         </ScrollView>
       ) : panel === 'filter' ? (
         <View style={s.strip}><Chips options={FILTERS} value={filter} onChange={(f) => { setFilter(f); setDirty(true); }} /></View>
@@ -235,7 +238,7 @@ function Editor({ first, firstArt, fonts, text }: { first: Template; firstArt: S
           <Chips options={PACKS} value={pack} onChange={setPack} />
           <FlatList key={pack} data={STICKERS.filter((x) => x.pack === pack)} keyExtractor={(x) => x.id} numColumns={4} initialNumToRender={12} style={{ marginTop: 8 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingBottom: 12 }} columnWrapperStyle={{ gap: 8 }}
             renderItem={({ item, index }) => (
-              <Pressable accessibilityRole="button" accessibilityLabel={`${PACKS.find((p) => p.id === pack)!.label} sticker ${index + 1}`} onPress={() => addSticker(item)}
+              <Pressable accessibilityRole="button" accessibilityLabel={T.editor.sticker(T.editor.packs[pack], index + 1)} onPress={() => addSticker(item)}
                 style={({ pressed }) => [s.sticker, pressed && { opacity: 0.6 }]}>
                 <Image source={item.src} style={{ flex: 1 }} contentFit="contain" recyclingKey={item.id} />
               </Pressable>
@@ -244,7 +247,7 @@ function Editor({ first, firstArt, fonts, text }: { first: Template; firstArt: S
       ) : panel === 'design' ? (
         <FlatList horizontal style={{ flexGrow: 0, flexShrink: 0 }} showsHorizontalScrollIndicator={false} data={TEMPLATES.filter((t) => t.kind === template.kind)} keyExtractor={(t) => t.id} contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingBottom: 8 }}
           renderItem={({ item, index }) => (
-            <Pressable accessibilityRole="button" accessibilityLabel={`Design ${index + 1}`} accessibilityState={{ selected: item.id === template.id }} onPress={() => { tick(); changeDesign(item); }}
+            <Pressable accessibilityRole="button" accessibilityLabel={T.editor.design(index + 1)} accessibilityState={{ selected: item.id === template.id }} onPress={() => { tick(); changeDesign(item); }}
               style={{ width: 72, height: letter ? 120 : 94, borderRadius: 6, overflow: 'hidden', borderWidth: 2, borderColor: item.id === template.id ? C.red : 'transparent' }}>
               <TemplateArt t={item} />
             </Pressable>
@@ -261,12 +264,12 @@ function Editor({ first, firstArt, fonts, text }: { first: Template; firstArt: S
       </View>
 
       {sheet && (
-        <WriteSheet max={sheet === 'body' && letter ? 900 : 240} title={sheet === 'body' ? (letter ? 'Your letter' : 'Your message') : 'Text'} onClose={() => setSheet(null)} onDone={finishWriting}
+        <WriteSheet max={sheet === 'body' && letter ? 900 : 240} title={sheet === 'body' ? (letter ? T.sheet.letter : T.sheet.message) : T.sheet.text} onClose={() => setSheet(null)} onDone={finishWriting}
           initial={sheet === 'body' ? writing : sheet.layer?.kind === 'text' ? { text: sheet.layer.text, font: sheet.layer.font, color: sheet.layer.color } : { text: '', font: 'Lobster', color: '#FFFFFF' }}
-          ideas={sheet === 'body' && letter ? [{ label: 'A letter to Santa', text: fillLetter(LETTERS.toSanta, who) }, { label: 'A reply from Santa', text: fillLetter(LETTERS.fromSanta, who) }]
-            : ALL_WISHES.slice(0, 12).map((t) => ({ label: t, text: t }))} />
+          ideas={sheet === 'body' && letter ? [{ label: T.sheet.toSanta, text: fillLetter(T.letters.toSanta, who) }, { label: T.sheet.fromSanta, text: fillLetter(T.letters.fromSanta, who) }]
+            : IDEAS} />
       )}
-      {busy && <View style={s.busy}><ActivityIndicator size="large" color={C.red} accessibilityLabel="Saving" /></View>}
+      {busy && <View style={s.busy}><ActivityIndicator size="large" color={C.red} accessibilityLabel={T.editor.saving} /></View>}
     </View>
   );
 }

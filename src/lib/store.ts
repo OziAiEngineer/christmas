@@ -1,12 +1,16 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
-import { type TopicId } from '../data/santa';
+import type { Text } from '../text/en';
+import { T } from './lang';
+import { fill } from './words';
 
+export type TopicId = keyof Text['topics'];
 export type CallPlan = { at: number; video: boolean; topic: TopicId; notificationId?: string };
-type State = { name: string; town: string; call: CallPlan | null };
+/** `welcomed`: the first screens have been seen. */
+type State = { name: string; town: string; call: CallPlan | null; welcomed: boolean };
 
 const KEY = 'sleighpost';
-let state: State = { name: '', town: '', call: null };
+let state: State = { name: '', town: '', call: null, welcomed: false };
 const listeners = new Set<() => void>();
 
 export const getState = () => state;
@@ -24,4 +28,6 @@ export async function loadState() {
     // A damaged save only means the name has to be typed again.
   }
 }
+/** One of Santa's lines, with the child's name in it. */
+export const named = (line: string) => fill(line, state.name, T.friend);
 export const useStore = () => useSyncExternalStore((l) => (listeners.add(l), () => void listeners.delete(l)), getState, getState);

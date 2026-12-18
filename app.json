@@ -1,20 +1,20 @@
 {
   "expo": {
-    "name": "Sleigh Post",
+    "name": "Santa Call & Christmas Cards",
     "slug": "sleigh-post",
     "scheme": "sleighpost",
-    "version": "1.0.1",
+    "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "backgroundColor": "#F3F6F9",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.ozi.sleighpost"
+      "bundleIdentifier": "com.bzapps.christamasfun"
     },
     "android": {
-      "package": "com.ozi.sleighpost",
-      "versionCode": 2,
+      "package": "com.bzapps.christamasfun",
+      "versionCode": 5,
       "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#C4281F",
@@ -32,7 +32,11 @@
         "android.permission.READ_MEDIA_IMAGES",
         "android.permission.READ_MEDIA_VIDEO",
         "android.permission.READ_MEDIA_AUDIO",
-        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "com.google.android.gms.permission.AD_ID",
+        "android.permission.ACCESS_ADSERVICES_AD_ID",
+        "android.permission.ACCESS_ADSERVICES_TOPICS",
+        "android.permission.ACCESS_ADSERVICES_ATTRIBUTION"
       ]
     },
     "web": {
@@ -101,8 +105,17 @@
         "expo-build-properties",
         {
           "android": {
-            "cmakeVersion": "3.31.6"
+            "cmakeVersion": "3.31.6",
+            "useLegacyPackaging": true,
+            "extraProguardRules": "# The ads bring an old Room, whose own rule loses this constructor. Without it the app crashes on opening.\n-keep class * extends androidx.room.RoomDatabase { void <init>(); }\n-keep class * extends androidx.work.InputMerger { void <init>(); }"
           }
+        }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-6596974448570811~3252013437",
+          "delayAppMeasurementInit": true
         }
       ]
     ]

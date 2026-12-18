@@ -5,11 +5,12 @@ import { Figtree_600SemiBold } from '@expo-google-fonts/figtree/600SemiBold';
 import { useFonts } from 'expo-font';
 import * as Notifications from 'expo-notifications';
 import { router, SplashScreen, Stack, useRootNavigationState } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { AdFrame } from '../components/ads';
 import { FONT_FILES } from '../components/artwork';
+import { Bars } from '../components/ui';
 import { cancelCall } from '../lib/calls';
 import { getState, loadState, useStore } from '../lib/store';
 import { C } from '../theme';
@@ -56,12 +57,16 @@ export default function Root() {
   if (!ready) return null;
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: C.page }}>
-      <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.page } }}>
-        <Stack.Screen name="ring" options={{ animation: 'fade', gestureEnabled: false }} />
-        <Stack.Screen name="talk" options={{ animation: 'fade', gestureEnabled: false }} />
-        <Stack.Screen name="editor" options={{ gestureEnabled: false }} />
-      </Stack>
+      <Bars style="dark" />
+      <AdFrame>
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.page } }}>
+          <Stack.Screen name="language" options={{ animation: 'fade' }} />
+          <Stack.Screen name="welcome" options={{ animation: 'fade' }} />
+          <Stack.Screen name="ring" options={{ animation: 'fade', gestureEnabled: false }} />
+          <Stack.Screen name="talk" options={{ animation: 'fade', gestureEnabled: false }} />
+          <Stack.Screen name="editor" options={{ gestureEnabled: false }} />
+        </Stack>
+      </AdFrame>
     </GestureHandlerRootView>
   );
 }

@@ -1,4 +1,6 @@
-/** Sleigh Post tokens. World: a North Pole post office. Cold paper, navy ink, one post-box red. */
+import { LANG } from './lib/lang';
+
+/** Design tokens. World: a North Pole post office. Cold paper, navy ink, one post-box red. */
 export const C = {
   page: '#F3F6F9',
   card: '#FFFFFF',
@@ -20,13 +22,15 @@ export const C = {
   lamp: '#F4C95D',
 } as const;
 
+// The brand fonts have Latin letters only. Other scripts use the device's font, where the weight has to be asked for.
+const face = (fontFamily: string, fontWeight: '400' | '500' | '600') => (LANG.system ? { fontWeight } : { fontFamily });
 export const F = {
-  display: 'BricolageGrotesque_600SemiBold',
-  body: 'Figtree_400Regular',
-  medium: 'Figtree_500Medium',
-  strong: 'Figtree_600SemiBold',
-  hand: 'Caveat',
-} as const;
+  display: face('BricolageGrotesque_600SemiBold', '600'),
+  body: face('Figtree_400Regular', '400'),
+  medium: face('Figtree_500Medium', '500'),
+  strong: face('Figtree_600SemiBold', '600'),
+  hand: { fontFamily: 'Caveat' },
+};
 
 export const R = { control: 10, card: 16, panel: 20 } as const;
 export const GUTTER = 20;

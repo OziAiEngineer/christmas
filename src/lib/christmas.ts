@@ -9,15 +9,10 @@ export function untilChristmas(now: Date) {
   return { isDay, days: Math.floor(ms / DAY), hours: Math.floor((ms % DAY) / 3_600_000), minutes: Math.floor((ms % 3_600_000) / 60_000) };
 }
 
-export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
-
-export function duration(ms: number) {
+/** Whole days, hours and minutes in a stretch of time. */
+export function dhm(ms: number): [number, number, number] {
   const m = Math.max(0, Math.floor(ms / 60_000));
-  const d = Math.floor(m / 1440);
-  const h = Math.floor((m % 1440) / 60);
-  if (d) return `${plural(d, 'day')} ${h} h`;
-  if (h) return `${h} h ${m % 60} min`;
-  return `${m % 60} min`;
+  return [Math.floor(m / 1440), Math.floor((m % 1440) / 60), m % 60];
 }
 
 /** Same pick all day, a new one tomorrow. */

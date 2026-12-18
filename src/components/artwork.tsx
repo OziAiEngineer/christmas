@@ -4,12 +4,14 @@
  * Coordinates are in "doc units": every design is 600 wide.
  */
 import {
-  ColorMatrix, drawAsImage, FilterMode, Group, Image, ImageFormat, loadData, MipmapMode, Paragraph, Rect, Skia, TextAlign, useCanvasRef, useFonts,
+  ColorMatrix, drawAsImage, FilterMode, Group, Image, ImageFormat, loadData, MipmapMode, Paragraph, Rect, Skia, TextAlign, TextDirection, useCanvasRef, useFonts,
   type DataSourceParam, type SkImage, type SkParagraph, type SkTypefaceFontProvider,
 } from '@shopify/react-native-skia';
 import { useEffect, type ReactNode } from 'react';
 import { makeMutable, useDerivedValue, type SharedValue } from 'react-native-reanimated';
 import { type Template, type TemplateKind } from '../data/art';
+import { T } from '../lib/lang';
+import { isRtl } from '../lib/words';
 import { C } from '../theme';
 
 export const DOC_W = 600;
@@ -32,20 +34,20 @@ const SKIA_FONTS = Object.fromEntries(Object.entries(FONT_FILES).map(([k, v]) =>
 export const useArtFonts = () => useFonts(SKIA_FONTS);
 
 export const INKS = [
-  { id: '#14213D', label: 'Navy' }, { id: '#FFFFFF', label: 'White' }, { id: '#C4281F', label: 'Red' }, { id: '#1C6B45', label: 'Green' },
-  { id: '#B98219', label: 'Gold' }, { id: '#2E6FA8', label: 'Blue' }, { id: '#6B4226', label: 'Brown' },
-] as const;
+  { id: '#14213D', label: T.sheet.inks.navy }, { id: '#FFFFFF', label: T.sheet.inks.white }, { id: '#C4281F', label: T.sheet.inks.red }, { id: '#1C6B45', label: T.sheet.inks.green },
+  { id: '#B98219', label: T.sheet.inks.gold }, { id: '#2E6FA8', label: T.sheet.inks.blue }, { id: '#6B4226', label: T.sheet.inks.brown },
+];
 
 // Colour matrices, row by row: red, green, blue, alpha.
 export const FILTERS = [
-  { id: 'none', label: 'Original', m: null },
-  { id: 'fire', label: 'Fireside', m: [1.12, 0.06, 0, 0, 0.02, 0.02, 1.02, 0, 0, 0.01, 0, 0.02, 0.84, 0, 0, 0, 0, 0, 1, 0] },
-  { id: 'frost', label: 'Frost', m: [0.92, 0, 0.02, 0, 0.02, 0, 1, 0.04, 0, 0.02, 0, 0.04, 1.14, 0, 0.03, 0, 0, 0, 1, 0] },
-  { id: 'rosy', label: 'Rosy', m: [1.08, 0.04, 0.02, 0, 0.03, 0.02, 0.98, 0, 0, 0.01, 0.04, 0, 1, 0, 0.02, 0, 0, 0, 1, 0] },
-  { id: 'album', label: 'Album', m: [0.86, 0.1, 0.04, 0, 0.07, 0.06, 0.82, 0.04, 0, 0.06, 0.05, 0.08, 0.7, 0, 0.07, 0, 0, 0, 1, 0] },
-  { id: 'cocoa', label: 'Cocoa', m: [0.39, 0.77, 0.19, 0, 0, 0.35, 0.69, 0.17, 0, 0, 0.27, 0.53, 0.13, 0, 0, 0, 0, 0, 1, 0] },
-  { id: 'coal', label: 'Coal', m: [0.25, 0.85, 0.1, 0, -0.06, 0.25, 0.85, 0.1, 0, -0.06, 0.25, 0.85, 0.1, 0, -0.06, 0, 0, 0, 1, 0] },
-  { id: 'bright', label: 'Bright', m: [1.22, -0.06, -0.02, 0, 0.02, -0.04, 1.2, -0.02, 0, 0.02, -0.04, -0.06, 1.24, 0, 0.02, 0, 0, 0, 1, 0] },
+  { id: 'none', label: T.editor.filters.none, m: null },
+  { id: 'fire', label: T.editor.filters.fire, m: [1.12, 0.06, 0, 0, 0.02, 0.02, 1.02, 0, 0, 0.01, 0, 0.02, 0.84, 0, 0, 0, 0, 0, 1, 0] },
+  { id: 'frost', label: T.editor.filters.frost, m: [0.92, 0, 0.02, 0, 0.02, 0, 1, 0.04, 0, 0.02, 0, 0.04, 1.14, 0, 0.03, 0, 0, 0, 1, 0] },
+  { id: 'rosy', label: T.editor.filters.rosy, m: [1.08, 0.04, 0.02, 0, 0.03, 0.02, 0.98, 0, 0, 0.01, 0.04, 0, 1, 0, 0.02, 0, 0, 0, 1, 0] },
+  { id: 'album', label: T.editor.filters.album, m: [0.86, 0.1, 0.04, 0, 0.07, 0.06, 0.82, 0.04, 0, 0.06, 0.05, 0.08, 0.7, 0, 0.07, 0, 0, 0, 1, 0] },
+  { id: 'cocoa', label: T.editor.filters.cocoa, m: [0.39, 0.77, 0.19, 0, 0, 0.35, 0.69, 0.17, 0, 0, 0.27, 0.53, 0.13, 0, 0, 0, 0, 0, 1, 0] },
+  { id: 'coal', label: T.editor.filters.coal, m: [0.25, 0.85, 0.1, 0, -0.06, 0.25, 0.85, 0.1, 0, -0.06, 0.25, 0.85, 0.1, 0, -0.06, 0, 0, 0, 1, 0] },
+  { id: 'bright', label: T.editor.filters.bright, m: [1.22, -0.06, -0.02, 0, 0.02, -0.04, 1.2, -0.02, 0, 0.02, -0.04, -0.06, 1.24, 0, 0.02, 0, 0, 0, 1, 0] },
 ] as const;
 export type FilterId = (typeof FILTERS)[number]['id'];
 
@@ -76,6 +78,8 @@ export type Doc = {
 /**
  * Now and then Android shows only the top part of a frame, and a still picture would stay cut off. So draw it once more.
  * ponytail: a workaround, the cause is not known (seen on the emulator, 1 opening in 6). Remove it if Skia fixes this.
+ * The canvas also needs a parent with `overflow: 'hidden'`: on Android 11 and older, an unclipped one wipes the title bar and
+ * everything else drawn before it to black.
  */
 export function useRedrawnCanvas() {
   const canvas = useCanvasRef();
@@ -87,7 +91,7 @@ export const loadImage = (src: DataSourceParam) => loadData(src, (d) => Skia.Ima
 
 const TEXT_W = 540;
 function paragraph(w: Writing, size: number, align: TextAlign, width: number, fonts: SkTypefaceFontProvider) {
-  const p = Skia.ParagraphBuilder.Make({ textAlign: align }, fonts)
+  const p = Skia.ParagraphBuilder.Make({ textAlign: align, textDirection: isRtl(w.text) ? TextDirection.RTL : TextDirection.LTR }, fonts)
     .pushStyle({ fontFamilies: [w.font], fontSize: size, color: Skia.Color(w.color), heightMultiplier: 1.2 })
     .addText(w.text)
     .build();
@@ -106,7 +110,7 @@ export function fitBody(w: Writing, t: Template, fonts: SkTypefaceFontProvider) 
   const width = t.box[2] * DOC_W, room = t.box[3] * docHeight(t.kind);
   const letter = t.kind === 'letter';
   for (let size = letter ? 34 : 56; ; size -= 2) {
-    const para = paragraph(w, size, letter ? TextAlign.Left : TextAlign.Center, width, fonts);
+    const para = paragraph(w, size, letter ? TextAlign.Start : TextAlign.Center, width, fonts);
     if ((para.getHeight() <= room && para.getMinIntrinsicWidth() <= width) || size <= 12) return para;
   }
 }

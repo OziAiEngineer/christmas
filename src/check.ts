@@ -1,16 +1,21 @@
-// Run: npm run check. The parts that can go wrong quietly: dates, the route, the game and the chat matcher.
+// Run: npm run check. The parts that can go wrong quietly: dates, the route, the game, the chat matcher and the translations.
 import assert from 'node:assert/strict';
-import { QUIZ } from './data/quiz.ts';
-import { answer, fill, LETTERS } from './data/santa.ts';
-import { duration, untilChristmas } from './lib/christmas.ts';
+import { readFileSync } from 'node:fs';
+import { isComeback, mayInterrupt, opensRoom } from './lib/ad-rules.ts';
+import { dhm, untilChristmas } from './lib/christmas.ts';
+import { LANGS, langFor } from './lib/langs.ts';
 import { flight, sleighAt, STOPS } from './lib/sleigh.ts';
 import { isFull, put, santaMove, winLine, type Board } from './lib/ttt.ts';
+import { answer, asks, fill, fillLetter, isRtl } from './lib/words.ts';
+import { en } from './text/en.ts';
+import { verify } from './text/verify.ts';
 
 assert.equal(untilChristmas(new Date(2026, 11, 17, 14, 0)).days, 7);
 assert.equal(untilChristmas(new Date(2026, 11, 25, 9, 0)).isDay, true);
 assert.equal(untilChristmas(new Date(2026, 11, 26)).days, 364);
 assert.equal(untilChristmas(new Date(2026, 11, 24, 23, 59)).minutes, 1);
-assert.equal(duration(90 * 60_000), '1 h 30 min');
+assert.equal(en.duration(...dhm(90 * 60_000)), '1 h 30 min');
+assert.equal(en.duration(...dhm(25 * 3_600_000)), '1 day 1 h');
 
 const { times, start, end } = flight(2026);
 times.forEach((t, i) => assert.ok(!i || t > times[i - 1], `${STOPS[i].name} is out of flying order`));
@@ -36,11 +41,23 @@ for (let t = start; t < end; t += 600_000) {
   });
 })(Array(9).fill(null));
 
-assert.match(answer('what does RUDOLPH eat'), /carrots/);
-assert.match(answer('I am scared of the snow'), /grown-up/);
-assert.match(answer('Is Rudolph real?'), /kindness is real/);
-assert.match(answer('xyzzy'), /steamed up/);
-assert.ok(!/\{/.test(fill(LETTERS.fromSanta, { name: '', town: '' })));
-assert.equal(new Set(QUIZ.map((q) => q.q)).size, QUIZ.length);
-assert.ok(QUIZ.every((q) => new Set(q.a).size === 3));
+const ask = (q: string) => answer(q, en.chat, LANGS[0]);
+assert.match(ask('what does RUDOLPH eat'), /carrots/);
+assert.match(ask('I am scared of the snow'), /grown-up/);
+assert.match(ask('Is Rudolph real?'), /kindness is real/);
+assert.match(ask('xyzzy'), /steamed up/);
+assert.ok(!/\{/.test(fillLetter(en.letters.fromSanta, { name: '', town: '' })) && fill('Hi {name}', ' ', en.friend) === 'Hi my friend');
+assert.ok(asks('ما اسمك؟') && asks('お名前は？') && !asks('Ho ho ho!'));
+assert.ok(isRtl('«سانتا» Emma') && isRtl('12 اردو') && !isRtl('Emma سانتا') && !isRtl('...'));
+assert.ok(langFor('de-AT').id === 'de' && langFor('in-ID').id === 'id' && langFor('zh-Hant-TW').id === 'zh' && langFor('sv-SE').id === 'en');
+assert.deepEqual(en.stops, STOPS.map((s) => s.name));
+for (const lang of LANGS) assert.deepEqual(verify(lang, (await import(`./text/${lang.id}.ts`))[lang.id]), []);
+const now = Date.UTC(2026, 11, 18), min = 60_000;
+assert.ok(mayInterrupt(now, now - 35_000) && !mayInterrupt(now, now - 34_999), 'full-screen ads too close together');
+assert.ok(!mayInterrupt(now, 0, now + min) && !mayInterrupt(now, 0, now - min) && mayInterrupt(now, 0, now + 10 * min), 'an ad could cover Santa’s call');
+assert.ok(isComeback(5 * min, '/make') && !isComeback(5 * min, '/talk') && !isComeback(5 * min, '/editor') && !isComeback(min, '/'));
+assert.ok(!isComeback(now - Infinity, '/'));
+assert.ok(opensRoom('/play', '/quiz') && !opensRoom('/quiz', '/play') && !opensRoom('/', '/make') && !opensRoom('/santa', '/ring') && !opensRoom('/', '/settings') && !opensRoom('/', '/language') && !opensRoom('/', '/welcome'));
+const account = /ACCOUNT = '(.+?)'/.exec(readFileSync('src/components/ads.tsx', 'utf8'))![1];
+assert.ok(readFileSync('app.json', 'utf8').includes(`${account}~`), 'the App ID and the ad units belong to different AdMob accounts');
 console.log('all checks passed');

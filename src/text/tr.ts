@@ -1,0 +1,381 @@
+import type { Text } from './en';
+
+/**
+ * Arayüz “siz” der, Noel Baba çocuğa “sen” der.
+ * {name}, {town} ve durak adları ek almaz (“Tokyo’ya” olmaz), bu yüzden “Sıradaki durak: Tokyo” gibi kurulur.
+ */
+export const tr: Text = {
+  santa: 'Noel Baba',
+  santaClaus: 'Noel Baba',
+  northPole: 'Kuzey Kutbu',
+  merryChristmas: 'Mutlu Noeller',
+  friend: 'küçük dostum', // yalnızca cümlenin ortasında ya da sonunda kullanılır
+  back: 'Geri',
+  close: 'Kapat',
+  ad: 'Reklam',
+  tryAgain: 'Lütfen yeniden deneyin.',
+  duration: (d, h, m) => (d ? `${d} gün ${h} sa` : h ? `${h} sa ${m} dk` : `${m} dk`),
+
+  language: { title: 'Dilinizi seçin', note: 'Sonra Ayarlar’dan değiştirebilirsiniz', go: 'Devam' },
+  welcome: {
+    skip: 'Geç', next: 'İleri', start: 'Postaneyi aç',
+    step: (n, of) => `${n} / ${of}`,
+    pages: [
+      { title: 'Noel Baba arar ve adıyla seslenir', text: 'Sesli ya da görüntülü, şimdi ya da sonra arar ve sizin seçtiğiniz konuyu konuşur. Söylediği her şey önceden yazıldı' },
+      { title: 'Fotoğrafınız bir Noel kartında', text: 'Bir yüzü çerçeveye yerleştirin, çıkartma ve mesaj ekleyin, sonra gönderin ya da saklayın' },
+      { title: 'Noel gecesi kızağı takip edin', text: 'Haritada 53 durak var. O geceye kadar mektuplar, bilgi yarışması ve uyku masalları sizi bekliyor' },
+    ],
+  },
+
+  tabs: { home: 'Postane', make: 'Tasarla', santa: 'Noel Baba', play: 'Eğlence', saved: 'Albüm' },
+
+  home: {
+    settings: 'Ayarlar',
+    december: 'Aralık',
+    days: () => 'gün', // Türkçede sayıdan sonra çoğul eki gelmez
+    until: 'Noel’e kalan süre',
+    and: (h, m) => `ve ${h} sa ${m} dk`,
+    countdown: (d, h) => `Noel’e ${d} gün ${h} saat kaldı`,
+    card: 'Fotoğraflı kart yapın',
+    cardNote: 'Bir yüzü çerçeveye yerleştirin, sonra çıkartma ve mesaj ekleyin',
+    write: 'Noel Baba’ya mektup',
+    dear: 'Sevgili Noel Baba,',
+    call: 'Noel Baba sizi arasın',
+    sleigh: 'Kızağı takip edin',
+    atHome: 'Kızak evde',
+    onTheWay: (stop) => `Sıradaki durak: ${stop}`,
+    takeOff: (time) => `Kalkışa ${time} kaldı`,
+    landing: (time) => `İnişe ${time} kaldı`,
+    wish: 'Günün dileği',
+    onCard: 'Karta ekle',
+    share: 'Bu dileği paylaş',
+  },
+
+  make: {
+    title: 'Tasarla',
+    kinds: {
+      frame: { label: 'Çerçeveler', note: 'Fotoğrafınız çerçevenin içine girer' },
+      face: { label: 'Yüzler', note: 'Yüzünüzü zencefilli kurabiye adama, kardan adama ya da ren geyiğine yerleştirin' },
+      border: { label: 'Kenarlıklar', note: 'Tam boy fotoğrafın kenarlarına süsler' },
+      card: { label: 'Kartlar', note: 'Mesajınızı yazın, fotoğraf gerekmez' },
+      letter: { label: 'Mektuplar', note: 'Noel Baba’ya yazmak ya da onun yanıtı için kâğıtlar' },
+    },
+    design: (kind, n) => `${kind}, tasarım ${n}`,
+  },
+
+  play: {
+    title: 'Eğlence',
+    quiz: 'Noel bilgi yarışması', quizNote: 'Sekiz soru, her seferinde başka',
+    ttt: 'XOX', tttNote: 'Noel Baba’ya karşı oynayın. Zor seviyede hiç kaybetmez',
+    stories: 'Uyku masalları', storiesNote: 'Dört kısa masal. Noel Baba size okuyabilir',
+    wishes: 'Dilekler', wishesNote: 'Göndermek ya da karta yazmak için sözler',
+    wallpapers: 'Duvar kâğıtları', wallpapersNote: 'Yirmi dört seçenek',
+  },
+
+  santaTab: {
+    hasPhone: 'Noel Baba’nın telefonu var', hasPhoneNote: 'Çocuğunuza adıyla seslenir ve sizin seçtiğiniz konuyu konuşur',
+    willRing: 'Noel Baba arayacak', willRingNote: (time) => `Arama saati: ${time}. Uygulamayı açık tutun, tam vaktinde arar.`,
+    cancel: 'Aramayı iptal et', voice: 'Sesli arama', video: 'Görüntülü arama',
+    chat: 'Noel Baba’yla sohbet', chatNote: 'Ren geyiklerini, elfleri ya da bacayı sorun',
+    sleigh: 'Kızağı takip edin', sleighNote: 'Noel gecesi elli üç durak',
+    list: 'İyiler listesi', listNote: 'Bugün yaptıklarınızı işaretleyin ve listede adınızı arayın',
+  },
+
+  saved: {
+    title: 'Albüm', empty: 'Burada henüz bir şey yok', emptyNote: 'Kaydettiğiniz kartlar, fotoğraflar ve mektuplar burada bekler',
+    item: (n, of, date) => `${n} / ${of}, kayıt tarihi ${date}`,
+  },
+
+  call: {
+    title: 'Noel Baba’dan arama',
+    who: 'Noel Baba kimi arasın?', name: 'Çocuğun adı', firstName: 'Adı', whoNote: 'Bu adı yüksek sesle söyler. Ad bu cihazda kalır',
+    about: 'Ne hakkında konuşsun?',
+    how: 'Sesli mi, görüntülü mü?', voice: 'Sesli', video: 'Görüntülü', videoNote: 'Noel Baba bir çizgi karakterdir, çocuğunuz da kendini köşede görür. Hiçbir şey kaydedilmez',
+    when: 'Ne zaman?', now: 'Şimdi', in30s: '30 saniye sonra', in5m: '5 dakika sonra', in30m: 'Yarım saat sonra', in2h: '2 saat sonra',
+    laterNote: 'Uygulama açıksa tam vaktinde arar. Kapalıysa bildirim gelir, bu da birkaç dakika gecikebilir',
+    noVoice: 'Bu cihazda bu dil için ses yok, o yüzden Noel Baba’nın sözleri yazı olarak görünür',
+    ring: 'Şimdi arasın', plan: 'Aramayı planla',
+    keepOpen: 'Uygulamayı açık tutun', keepOpenNote: 'Bildirimler kapalı, bu yüzden Noel Baba ancak uygulama ekrandayken arayabilir.',
+    channel: 'Noel Baba aramaları',
+    calling: 'Noel Baba arıyor', tap: 'Yanıtlamak için dokunun',
+  },
+  phone: {
+    from: 'Arayan', videoFrom: 'Görüntülü arayan', // alt satırda “Noel Baba” yazar
+    decline: 'Reddet', answer: 'Yanıtla', hangUp: 'Kapat', ended: 'Arama bitti', bye: 'Mutlu Noeller!',
+    yourTurn: 'Sıra sizde. Yanıtınızı verince dokunun',
+  },
+  topics: {
+    hello: { label: 'Sadece merhaba demek', lines: [
+      'Ho ho ho! Merhaba {name}, ben Noel Baba. Seni Kuzey Kutbu’ndan arıyorum.',
+      'Burada her yer kar. Ren geyiklerinin burnundan buzlar sarkıyor. Sen bugün nasılsın?',
+      'Bunu duyduğuma sevindim. Söyle bakalım, bu Noel’de en çok neyi bekliyorsun?',
+      'Ne güzel bir şey bu. Hemen kocaman defterime yazdım.',
+      'Artık atölyeye dönmem gerek. Birbirinize iyi davranın. Mutlu Noeller, {name}!',
+    ] },
+    kind: { label: 'İyiliğini kutlamak', lines: [
+      'Ho ho ho! Sen misin, {name}? Ben Noel Baba. Okuma gözlüğümü de taktım.',
+      'Bu sabah masama bir mektup düştü. Son günlerde çok iyilik yaptığın yazıyor. Neler yaptın bakalım?',
+      'Vay canına. Benim okumayı en sevdiğim şeyler tam da bunlar.',
+      'Sana bir şey söyleyeyim. Kızağı hızlandıran tek şey iyiliktir. Ren geyikleri bunu hisseder.',
+      'Teşekkür ederim, {name}. Böyle devam et. Çok mutlu Noeller!',
+    ] },
+    tidy: { label: 'Odasını toplamasını istemek', lines: [
+      'Ho ho ho! Merhaba {name}, ben Noel Baba. Küçük bir derdim var, yardımın lazım.',
+      'Ben gece geliyorum. Her yer karanlık oluyor, çizmelerim de kocaman. Yerde hiç oyuncağın var mı?',
+      'Hmm. Geçen yıl bir oyuncak parçasına bastım. Ay diye öyle bir bağırdım ki Rudolf yere yuvarlandı.',
+      'Ben rahat rahat yürüyebileyim diye, uyumadan önce odanı toplar mısın?',
+      'Teşekkür ederim, {name}. Ayaklarım da teşekkür ediyor. Mutlu Noeller!',
+    ] },
+    bedtime: { label: 'Uyku vaktini hatırlatmak', lines: [
+      'Merhaba {name}, ben Noel Baba. Fısıldıyorum, çünkü elfler çoktan uyudu.',
+      'Saat geç oluyor. Dişlerini fırçaladın mı?',
+      'Güzel. Şimdi en rahat yerini bul ve yorganı çenene kadar çek.',
+      'Kızağı ancak evdeki herkes mışıl mışıl uyurken indirebiliyorum.',
+      'İyi geceler, {name}. Tatlı rüyalar. Mutlu Noeller.',
+    ] },
+    brave: { label: 'Cesaret vermek', lines: [
+      'Ho ho ho! Merhaba {name}, ben Noel Baba. Duydum ki seni önemli bir şey bekliyormuş.',
+      'Sana bir sır vereyim mi? Ben de her Noel gecesi biraz heyecanlanırım.',
+      'Ne yapıyorum, biliyor musun? Yavaşça bir nefes alıyorum, sonra yavaşça veriyorum. Hadi, benimle dene.',
+      'İşte böyle. Cesaret, karnında kelebekler uçuşurken de o işi yapmaktır.',
+      'Sen bunu yaparsın, {name}. Kuzey Kutbu’nda hepimiz senin yanındayız!',
+    ] },
+  },
+
+  chat: {
+    hello: 'Ho ho ho, {name}! Çayım hazır, beş dakikam da var. Ne öğrenmek istersin?',
+    writing: 'Noel Baba yazıyor', write: 'Noel Baba’ya yazın', question: 'Sorunuz', send: 'Gönder',
+    fallback: 'Gözlüğüm buğulandı, bunu tam okuyamadım. Bana ren geyiklerini, elfleri ya da bacayı sorabilirsin.',
+    // Çocuklar çoğu zaman Türkçe harf kullanmadan yazar, bu yüzden “uzgun” gibi yazımlar da var.
+    answers: [
+      { words: ['üzgün', 'uzgun', 'üzül', 'uzul', 'üzüyor', 'mutsuz', 'yalnız ', 'yalnızım', 'yalnızl', 'yalniz ', 'yalnizim', 'yalnizl', 'tek başıma', 'tek basima', 'kimsem yok', 'arkadaşım yok', 'arkadasim yok', 'kork', 'ürk', 'ağlı', 'agli', 'ağla', 'agla', 'canım acı', 'canim aci', 'canımı acı', 'canimi aci', 'canım yan', 'canim yan', 'canımı yak', 'canimi yak', 'acıyor', 'aciyor', 'acıdı', 'acidi', 'acıtı', 'aciti', 'ağrı', 'agri', 'incit', 'vurdu', 'vuruyor', 'dövdü', 'dovdu', 'dövüyor', 'dovuyor', 'dayak', 'itti ', 'itiyor', 'bağırıyor', 'bagiriyor', 'özledi', 'ozledi', 'özlüyor', 'ozluyor', 'kimse beni sev', 'kimse benimle', 'benimle oynam', 'beni sevmiyor', 'dalga geç', 'dalga gec', 'alay ed', 'zorbal', 'kötü hissed', 'kotu hissed', 'kendimi kötü', 'kendimi kotu', 'kavga', 'küstü', 'öldü', 'ölmek'], reply: 'Böyle hissettiğine üzüldüm, {name}. Lütfen bugün güvendiğin bir büyüğüne anlat. Bunu bilmek ister, sana sıkıca da sarılır.' },
+      { words: ['gerçek mi', 'gerçeksin', 'gerçek noel', 'gercek mi', 'gerceksin', 'gercek noel', 'gerçekten var', 'gercekten var', 'sen var mı', 'sen var mi', 'noel baba var', 'noel baba yok', 'sahte', 'uydurma', 'inanıyor', 'inaniyor', 'inanmı', 'inanmi'], reply: 'Şu anda benimle konuşuyorsun, {name}. İyilik de her seferinde gerçek. Benim için en önemlisi bu.' },
+      { words: ['rudolf', 'rudolph', 'kırmızı burun', 'kirmizi burun', 'kırmızı burnu', 'kirmizi burnu'], reply: 'Rudolf her zamanki gibi en önde. Burnu en çok siste parlar. Bir de biri ona havuç bırakınca.' },
+      { ask: 'Ren geyikleri ne yer?', words: ['geyi', 'dasher', 'dancer', 'prancer', 'vixen', 'comet', 'cupid', 'donner', 'blitzen'], reply: 'Yosun, saman ve bol bol havuç. Rudolf çıtır çıtır olanları seçer, kalanlar Vixen’e düşer.' },
+      { ask: 'Bacadan nasıl sığıyorsun?', words: ['baca ', 'bacad', 'bacay', 'bacan', 'bacam', 'bacas', 'bacal', 'şömine', 'somine', 'içeri gir', 'iceri gir', 'eve nasıl gir', 'eve nasil gir', 'evimize nasıl gir', 'evimize nasil gir'], reply: 'Nefesimi tutarım, incecik şeyler düşünürüm ve kıvrıla kıvrıla inerim. Baca yoksa yılda bir kez tek bir kapıyı açan sihirli bir anahtarım var.' },
+      { ask: 'İyiler listesinde miyim?', words: ['liste', 'uslu', 'yaramaz', 'iyi çocuk', 'iyi cocuk', 'iyi bir çocuk', 'iyi bir cocuk', 'kötü çocuk', 'kotu cocuk'], reply: 'Liste Noel gecesine kadar açık, {name}. Bugün yapacağın tek bir iyilik bile sayılır. “İyiler listesi” bölümünde adını arayabilirsin.' },
+      { ask: 'Elfler bütün yıl ne yapar?', words: ['elf', 'atölye', 'atolye', 'cüce', 'cuce', 'yardımcı', 'yardimci'], reply: 'Ocaktan kasıma kadar oyuncak yaparlar. Aralıkta paketlerler. 26 Aralık’ta tam on bir saat uyurlar ve kimsenin mırıldanmasına bile izin yoktur.' },
+      { ask: 'En sevdiğin kurabiye hangisi?', words: ['kurabiye', 'bisküvi', 'biskuvi', 'zencefil', 'süt ', 'sut ', 'kek ', 'pasta', 'yemek', 'yemeğ', 'yiyor', 'yersin', 'acıktı', 'acikti', 'acıkmı', 'acikmi'], reply: 'Senin yaptığın her kurabiye. Bir arkadaşın için soruyorsan, zencefilli. Ekip için de bir havuç, lütfen.' },
+      { ask: 'Kaç yaşındasın?', words: ['kaç yaş', 'kac yas', 'yaşın', 'yasinda', 'yaşında', 'yaşlı', 'yasli', 'doğum gün', 'dogum gun', 'ne zaman doğ', 'ne zaman dog'], reply: 'Birkaç yüzden sonra saymayı bıraktım. Noel Anne tek bir pasta yapar, üstüne de sığdığı kadar mum koyar.' },
+      { ask: 'Noel Anne kim?', words: ['noel anne', 'karın kim', 'karin kim', 'eşin', 'esin ', 'evli', 'hanımın', 'hanimin'], reply: 'Yolu o planlar, havaya o bakar, kızağı o tamir eder. Ben çoğunlukla dizginleri tutup ho ho ho derim.' },
+      { words: ['hediye', 'oyuncak', 'istiyorum', 'isterim', 'istedi', 'dilek', 'dileğ', 'dileg', 'diliyorum', 'armağan', 'armagan', 'getir'], reply: 'Bunu bir mektuba yaz ki masamın altında kaybolmasın. Kâğıtlar “Tasarla” bölümünde. Bir büyük dilek kendin için, bir dilek de başkası için, tam kararında olur.' },
+      { words: ['ne zaman', 'geliyor', 'gelecek', 'geliceksin', 'kaçta', 'kacta', 'gece yarısı', 'gece yarisi', 'noel gecesi', 'yılbaşı', 'yilbasi', 'kaç gün', 'kac gun'], reply: 'Gece yarısından sonra, herkes uyuyunca. Noel gecesi kızağı haritada takip edebilirsin.' },
+      { ask: 'Kuzey Kutbu nasıl bir yer?', words: ['kuzey kut', 'kutup', 'kutb', 'nerede yaş', 'nerede yas', 'nerde yaş', 'nerde yas', 'nerede otur', 'nerde otur', 'evin nerede', 'evin nerde', 'soğuk', 'soguk', 'hava ', 'kar ', 'karlı', 'karli', 'üşü', 'usuyor'], reply: 'Bembeyaz, sessiz ve tarçın kokulu. Aralıkta güneş hiç doğmaz, biz de her yere fener asarız.' },
+      { words: ['teşekkür', 'tesekkur', 'teşekür', 'tesekur', 'sağ ol', 'sag ol', 'sağol', 'sagol'], reply: 'Rica ederim, {name}. Güzel sözler ta Kuzey Kutbu’na kadar gelir.' },
+      { words: ['seni sev', 'seni çok sev', 'seni cok sev', 'sizi sev', 'sizi çok sev', 'sizi cok sev'], reply: 'Bunu duyunca sakalım bile ısındı. Teşekkür ederim, {name}.' },
+      { words: ['hoşça kal', 'hosca kal', 'hoşçakal', 'hoscakal', 'güle güle', 'gule gule', 'görüşürüz', 'gorusuruz', 'iyi geceler', 'bay bay', 'baybay', 'bye ', 'bb '], reply: 'Hoşça kal, {name}. Sıkı giyinin ve birbirinize iyi davranın.' },
+      { words: ['merhaba', 'meraba', 'mrb ', 'selam', 'slm ', 'günaydın', 'gunaydin', 'iyi günler', 'iyi gunler', 'iyi akşamlar', 'iyi aksamlar', 'hey ', 'alo ', 'mutlu noel', 'mutlu yıl', 'mutlu yil'], reply: 'Ho ho ho! Merhaba, {name}. Bir tabure çek, ateşin yanına otur. Ne öğrenmek istersin?' },
+    ],
+  },
+
+  niceList: {
+    title: 'İyiler listesi', who: 'Kimin adına bakalım?', name: 'Adınız', firstName: 'Adı',
+    what: 'Bugün neler yaptınız?', look: 'Adımı ara',
+    nice: 'İyiler listesinde', nearly: 'İyiler listesine çok az kaldı',
+    result: (n) => `Bugün ${n} iyilik. Noel Baba adınızın altını çizdi.`,
+    oneMore: 'Bir iyilik daha yeter.',
+    deeds: [
+      'Kendime saklamak istediğim bir şeyi paylaştım',
+      'Kimse istemeden yardım ettim',
+      'Özür diledim, hem de içimden gelerek',
+      'Dışarıda bırakılan birine iyi davrandım',
+      'Bugün teşekkür ettim',
+      'Dişlerimi fırçaladım',
+    ],
+    ideas: [
+      'Birine resim çizin.',
+      'Bir büyüğe hangi işte yardım edebileceğinizi sorun.',
+      'Bugün sıranızı birine verin.',
+      'Birine onu neden sevdiğinizi söyleyin.',
+    ],
+  },
+
+  tracker: {
+    title: 'Kızağı takip edin', practice: 'Deneme uçuşu',
+    mapHome: 'Harita. Noel Baba Kuzey Kutbu’nda', mapTo: (stop) => `Harita. Noel Baba’nın sıradaki durağı: ${stop}`, home: 'ev',
+    atPole: 'Noel Baba Kuzey Kutbu’nda', next: (stop) => `Sıradaki durak: ${stop}`, heading: 'Eve dönüyor',
+    left: (stop) => `Az önceki durak: ${stop}`, tookOff: 'Az önce havalandı',
+    visited: 'Uğranan duraklar', of: (n, all) => `${n} / ${all}`,
+    near: (stop) => `Size yakın durak (${stop})`,
+    prev: 'Önceki durak', pause: 'Duraklat', play: 'Oynat', forward: 'Sonraki durak', now: 'Şimdiye dön', watch: 'Deneme uçuşunu izle',
+  },
+  stops: [
+    'Kiritimati', 'Auckland', 'Suva', 'Sidney', 'Melbourne', 'Brisbane', 'Tokyo', 'Seul', 'Manila', 'Perth', 'Singapur',
+    'Cakarta', 'Bangkok', 'Dakka', 'Kalküta', 'Delhi', 'Lahor', 'Karaçi', 'Dubai', 'Riyad', 'Nairobi', 'İstanbul',
+    'Rovaniemi', 'Atina', 'Kahire', 'Cape Town', 'Lagos', 'Roma', 'Berlin', 'Paris', 'Madrid', 'Londra', 'Dublin',
+    'Reykjavik', 'Akra', 'Praia', 'Nuuk', 'Rio de Janeiro', 'Buenos Aires', 'Karakas', 'Halifax', 'New York', 'Toronto',
+    'Miami', 'Lima', 'Guatemala', 'Meksiko', 'Chicago', 'Denver', 'Vancouver', 'Los Angeles', 'Anchorage', 'Honolulu',
+  ],
+
+  ttt: {
+    easy: 'Kolay', medium: 'Orta', hard: 'Zor', you: 'Siz',
+    again: 'Bir daha oyna', restart: 'Baştan başla',
+    won: 'Noel Baba’yı yendiniz', lost: 'Bu kez Noel Baba kazandı', draw: 'Berabere', yourTurn: 'Sıra sizde', thinking: 'Noel Baba düşünüyor',
+    square: (row, col) => `${['üst', 'orta', 'alt'][row]} sıra, ${['sol', 'orta', 'sağ'][col]}`,
+    empty: 'boş',
+  },
+
+  quiz: {
+    question: (n, of) => `Soru ${n} / ${of}`, next: 'Sonraki soru', score: 'Sonucu gör', again: 'Bir daha oyna',
+    result: (n, of) => `${of} soruda ${n} doğru`,
+    all: 'Hepsi doğru. Noel Baba sizi ekibinde görmek ister', most: 'Elfler hayran kaldı', few: 'Artık Noel hakkında sekiz yeni şey biliyorsunuz',
+    right: 'Doğru', answer: (a) => `Yanıt: ${a}`,
+    isRight: (a) => `${a}, doğru yanıt`, isWrong: (a) => `${a}, bu değil`,
+    list: [
+      { q: 'Hangi ren geyiğinin burnu kırmızıdır?', a: ['Rudolf', 'Comet', 'Blitzen'], why: 'İlk kez 1939’da, Robert L. May’in bir öykü kitabında ortaya çıktı.' },
+      { q: 'Rudolf’u da sayarsak kızağı kaç ren geyiği çeker?', a: ['Dokuz', 'Yedi', 'On iki'], why: 'Sekizi eski şiirden, biri de Rudolf.' },
+      { q: 'Londra’daki Trafalgar Meydanı’nın ağacını hangi ülke hediye eder?', a: ['Norveç', 'Kanada', 'Almanya'], why: 'Oslo 1947’den beri her yıl bir ağaç gönderir.' },
+      { q: 'Bir kar tanesinin genellikle kaç kolu olur?', a: ['Altı', 'Beş', 'Sekiz'], why: 'Su donarken altı kenarlı kristaller oluşturur.' },
+      { q: 'İngilizlerin çekince patlayan Noel paketinden ne çıkar?', a: ['Kâğıt bir taç ve bir fıkra', 'Bir mum', 'Bir havuç'], why: 'Bu paketleri 1840’larda Londralı bir şekerlemeci akıl etti.' },
+      { q: '“Noel’in On İki Günü” şarkısında armut ağacında kim oturur?', a: ['Keklik', 'Kumru', 'Kuğu'], why: 'Keklik daha ilk gün gelir.' },
+      { q: 'Dr. Seuss’un kitabında Noel’i kim çalar?', a: ['Grinç', 'Scrooge', 'Jack Frost'], why: 'Sonunda hepsini geri verir.' },
+      { q: 'Hangi ülkede birçok kişi Noel’de kızarmış tavuk yer?', a: ['Japonya', 'Norveç', 'Peru'], why: 'Orada 1970’lerden beri çok sevilen bir Noel yemeğidir.' },
+      { q: 'Şarkıdaki kardan adam Frosty’nin burnu nedir?', a: ['Düğme', 'Havuç', 'Kiraz'], why: 'Şarkıda mısır koçanından bir piposu ve düğmeden bir burnu vardır.' },
+      { q: 'Noel’de Avustralya’da hangi mevsim yaşanır?', a: ['Yaz', 'Kış', 'İlkbahar'], why: 'Ekvatorun güneyinde mevsimler tam tersidir.' },
+      { q: 'Noel’de insanlar hangi bitkinin altında öpüşür?', a: ['Ökse otu', 'Çoban püskülü', 'Sarmaşık'], why: 'Ökse otu başka ağaçların dallarında yetişir.' },
+      { q: 'Birçok ülkede Noel yıldızı denen çiçek hangisidir?', a: ['Atatürk çiçeği', 'Lale', 'Gül'], why: 'Meksika’dan gelir, kırmızı kısımları da aslında yapraktır.' },
+      { q: 'Ren geyiklerinin gözleri kışın ne renktir?', a: ['Mavi', 'Altın rengi', 'Yeşil'], why: 'Karanlıkta daha iyi görmek için altın renginden maviye döner.' },
+      { q: 'Finlandiya’da hangi kent kendine Noel Baba’nın resmî evi der?', a: ['Rovaniemi', 'Helsinki', 'Turku'], why: 'Neredeyse Kuzey Kutup Dairesi’nin tam üzerindedir.' },
+      { q: 'Hollanda’da çocuklar Sinterklaas için ne bırakır?', a: ['Bir ayakkabı', 'Bir şapka', 'Bir kaşık'], why: 'Çoğu zaman içinde, atı için bir havuç olur.' },
+      { q: 'Britanya’da 26 Aralık’a ne ad verilir?', a: ['Kutu Günü', 'Şenlik Ateşi Günü', 'Krep Günü'], why: 'İngilizcesi “Boxing Day”. Adı büyük olasılıkla eskiden işçilere verilen kutulardan gelir.' },
+      { q: 'Şeker Perisi hangi balede dans eder?', a: ['Fındıkkıran', 'Kuğu Gölü', 'Külkedisi'], why: 'Çaykovski’nin bu balesi ilk kez 1892’de sahnelendi.' },
+      { q: 'Ren geyiklerinin nesi her yıl düşer ve yeniden çıkar?', a: ['Boynuzları', 'Kuyrukları', 'Toynakları'], why: 'Dişilerin boynuzları genellikle kış boyunca düşmez.' },
+      { q: 'Hangi şarkı İngilizce “Dashing through the snow” sözleriyle başlar?', a: ['Jingle Bells', 'Sessiz Gece', 'Deck the Halls'], why: '1857’de “One Horse Open Sleigh” adıyla yayımlandı.' },
+      { q: '“Bir Noel Şarkısı” kitabında Bob Cratchit’in patronu kimdir?', a: ['Ebenezer Scrooge', 'Jacob Marley', 'Minik Tim'], why: 'Hayaletlerle geçen bir geceden sonra çok daha iyi bir patron olur.' },
+    ],
+  },
+
+  stories: {
+    read: 'Noel Baba okusun', stop: 'Okumayı durdur',
+    list: [
+      { title: 'En küçük fener', note: 'Bir fırtına ve minicik sarı bir nokta', text: [
+        'Kuzey Kutbu’nun en ucunda, atölyeyi ve ren geyiklerinin ahırını geçince, üstünde fener asılı bir direk vardı. Köyün en küçük feneri oydu.',
+        'Öbür fenerlerin hepsinin önemli bir işi vardı. Biri kızağı aydınlatırdı. Biri mutfağı aydınlatırdı. Biri de elflerin hediyeleri paketlediği uzun masayı aydınlatırdı. En küçük fener ise kardan başka hiçbir şeyi aydınlatmazdı.',
+        'Bir Noel gecesi dağlardan bir fırtına indi. Rüzgâr öyle sert esti ki büyük fenerler birer birer söndü. Kızağın feneri. Mutfağın feneri. Uzun masanın feneri. Püf, püf, püf.',
+        'Noel Baba gökyüzünden aşağı baktı ve bembeyaz bir boşluk gördü. Köy yok. Ahır yok. Eve giden yol yok.',
+        'Derken Rudolf burnundan bir ses çıkardı. Çok aşağıda, direğin arkasında, rüzgârın pek erişemediği yerde minicik sarı bir nokta vardı.',
+        '“İşte,” dedi Noel Baba. “Evimiz orası.”',
+        'Usulca, direğin tam yanına indiler. Noel Baba eldivenini çıkardı ve küçük camı eliyle ısıttı.',
+        'O zamandan beri her yıl, kızak yola çıkmadan önce biri ahırın arkasına yürür ve ilk olarak en küçük feneri yakar.',
+      ] },
+      { title: 'Tek kırmızı eldiven', note: 'Salıya kadar Nadya’nın iki eldiveni vardı', text: [
+        'Salıya kadar Nadya’nın iki kırmızı eldiveni vardı. Çarşamba günü bir tane kaldı.',
+        'Otobüs durağındaki bankın altına baktı. Montunun kapüşonuna baktı. Buzdolabına bile baktı, çünkü hiç belli olmaz.',
+        'Perşembe günü kar yağdı. Nadya tek eldivenini taktı, öbür elini de cebine soktu.',
+        'O gün öğleden sonra durakta bir oğlan gördü. Hiç eldiveni yoktu, parmaklarına üfleyip duruyordu.',
+        'Nadya tam bir dakika düşündü. Sonra kırmızı eldiveni ona verdi. “Sırayla tak,” dedi. “Önce sol el, sonra sağ el. İşe yarıyor.”',
+        'Cuma günü kapısının önünde bir paket duruyordu. Üstünde isim yoktu, yalnızca minicik kızaklı bir pul vardı.',
+        'İçinden üç kırmızı eldiven ve kıvır kıvır yazılmış bir not çıktı. Notta şöyle diyordu: “Biri kaybettiğinin yerine. Biri verdiğinin yerine. Biri de yedek, çünkü bu işler nasıl olur bilirim.”',
+      ] },
+      { title: 'Paket yapamayan elf', note: 'Yamuk köşeler ve iyi bir fikir', text: [
+        'Pim özenli bir elfti, neşeli bir elfti ve atölyenin en kötü paketçisiydi.',
+        'Köşeleri yamuk yumuk olurdu. Kurdeleleri çözülürdü. Bir keresinde bir çaydanlık paketledi, ama paket yine tıpatıp çaydanlığa benziyordu, yalnız biraz küskün bir çaydanlığa.',
+        '“Boş ver,” dedi öbür elfler tatlılıkla ve ona kırpıntıları süpürme işini verdiler.',
+        'Pim kırmızı kırpıntıları, altın rengi kırpıntıları ve üstünde minik ağaçlar olan kırpıntıları süpürdü. Atmaya kıyamadı. Onun için her gece birkaçını birbirine yapıştırdı.',
+        'Noel’den önceki son gece kâğıt bitti. Uzun masada tek bir hediye kalmıştı, o da hepsinin en büyüğüydü.',
+        'Herkes boş ruloya baktı. Pim sessizce dolabına gitti ve bin minik parçadan yapılmış, yelken kadar geniş bir kâğıtla geri geldi.',
+        'Onu katlamak için altı elf gerekti. Köşeler yamuk oldu. Kurdele iki kere çözüldü. Ama o güne kadar kimse bu kadar güzel bir hediye görmemişti.',
+        'Artık atölyede yeni bir iş daha var. Adı Pim, hem de işlerin en güzeli.',
+      ] },
+      { title: 'Adresi olmayan mektup', note: 'Posta yolunu nasıl bulur?', text: [
+        'Kuzey Kutbu Postanesi saat altıda açılır. Altıyı bir geçe, posta deliğinden içeri üstünde hiçbir şey yazmayan bir mektup düştü.',
+        'İsim yok. Sokak yok. Sadece reçele benzeyen bir leke.',
+        'Postane müdürü olan çok yaşlı deniz papağanı, mektubu üç kere çevirdi. “Hiç kimseye mektup götüremeyiz ki,” dedi ve zarfı açtı.',
+        'Mektupta şöyle yazıyordu: “Sevgili herhangi biri. Ben iyiyim. Sadece orada biri var mı diye bakmak istedim.”',
+        'Deniz papağanı oturdu. Sonra en güzel kalemini çıkarıp yazdı: “Sevgili sen. Biri var.”',
+        'Nereye göndereceğini bilmiyordu. Onun için yüz kopya yaptı ve dünyanın dört bir yanına giden her posta çuvalına bir tane koydu.',
+        'İşte bu yüzden, bir Noel kartının en altına, bütün isimlerin altına dikkatle bakarsan, bazen reçele benzeyen küçük bir leke görürsün.',
+      ] },
+    ],
+  },
+
+  wishes: {
+    copy: 'Kopyala', copied: 'Kopyalandı', share: 'Paylaş',
+    groups: [
+      { label: 'Aile', lines: [
+        'Ev, kurabiyeleri birlikte yaktığımız yerdir.',
+        'Aynı sofra, aynı şakalar, yılın en güzel günü.',
+        'Tek istediğim hepimizin aynı odada olmasıydı.',
+        'Gününüz gürültülü, sıcacık ve bol yemekli geçsin.',
+        'Dağınık evimizden sizin eve, mutlu Noeller.',
+        'Masal gibi geçen her yıl için teşekkürler.',
+      ] },
+      { label: 'Arkadaşlar', lines: [
+        'Her yılın en güzel yanı sensin.',
+        'Işıkların ilk denemede çözülsün.',
+        'Bol uyku, bol atıştırmalık, sıfır alarm dilerim.',
+        'Seninle bir yıl daha. En güzel hediye bu.',
+        'En sevdiğin baş belasından mutlu Noeller.',
+        'Bana yer tut, son kurabiyeyi de sakla.',
+      ] },
+      { label: 'Uzaktakiler', lines: [
+        'Yol uzun ama kucak dolusu sevgi yola çıktı bile.',
+        'Bu gece senin evinin üstünde de aynı yıldızlar. El salla.',
+        'Noel çorabın hâlâ yerinde asılı.',
+        'Seneye, aynı kanepede.',
+        'Bugün seni özledik, tabağını da ayırdık.',
+      ] },
+      { label: 'Yeni yıl', lines: [
+        'Küçük güzel günlere, hem de bol bol.',
+        'Takvim yeni, güzel insanlar aynı.',
+        'Yeni yıl sana nazik davransın.',
+        'Sakin sabahlar, iyi haberler, sıcak ayaklar. Mutlu yıllar.',
+      ] },
+    ],
+  },
+
+  wallpapers: {
+    one: (n) => `Duvar kâğıdı ${n}`, preview: 'Duvar kâğıdı önizlemesi', working: 'Hazırlanıyor', set: 'Duvar kâğıdı yap',
+    failed: 'Bu sefer olmadı',
+  },
+
+  editor: {
+    failed: 'Bu tasarım açılamadı.', goBack: 'Geri dön', opening: 'Tasarım açılıyor',
+    start: 'Hepimizden sevgilerle',
+    leave: 'Kaydetmeden çıkılsın mı?', leaveNote: 'Değişiklikleriniz kaybolur.', keepEditing: 'Düzenlemeye devam', leaveYes: 'Çık',
+    cameraOff: 'Kamera kapalı', cameraOffNote: 'Cihazınızın ayarlarından bu uygulamaya kamera izni verin ya da bir fotoğraf seçin.',
+    badPhoto: 'Bu fotoğraf açılmadı', badPhotoNote: 'Lütfen başka bir tane deneyin.',
+    needPhoto: 'Önce bir fotoğraf ekleyin', needPhotoNote: 'Bu tasarımda fotoğraf için bir yer var.', notNow: 'Şimdi değil', choose: 'Fotoğraf seç',
+    notSaved: 'Kart kaydedilmedi', notSavedNote: 'Cihazınızda yer kalmamış olabilir. Karttaki hiçbir şey kaybolmadı, yeniden deneyebilirsiniz.',
+    save: 'Kaydet', saving: 'Kaydediliyor',
+    letter: 'Mektup', photoCard: 'Fotoğraflı kart', card: 'Kart',
+    tools: { photo: 'Fotoğraf', letter: 'Mektup', message: 'Mesaj', filter: 'Filtre', stickers: 'Çıkartma', text: 'Yazı', design: 'Tasarım' },
+    canvas: 'Kartınız', canvasSelected: 'Kartınız. Bir süs seçili',
+    move: { left: 'Sola kaydır', right: 'Sağa kaydır', up: 'Yukarı kaydır', down: 'Aşağı kaydır' },
+    edit: 'Yazıyı düzenle', smaller: 'Küçült', larger: 'Büyüt', turnLeft: 'Sola döndür', turnRight: 'Sağa döndür', mirror: 'Aynala',
+    front: 'Öne getir', remove: 'Kaldır', done: 'Tamam', otherPhoto: 'Başka fotoğraf seç', takePhoto: 'Fotoğraf çek',
+    packs: { decor: 'Süsler', words: 'Sözler', dress: 'Kostümler', fun: 'Eğlenceli' },
+    sticker: (pack, n) => `${pack}, çıkartma ${n}`,
+    design: (n) => `Tasarım ${n}`,
+    filters: { none: 'Orijinal', fire: 'Şömine', frost: 'Kırağı', rosy: 'Pembe', album: 'Nostalji', cocoa: 'Kakao', coal: 'Kömür', bright: 'Parlak' },
+  },
+  sheet: {
+    letter: 'Mektubunuz', message: 'Mesajınız', text: 'Yazı',
+    close: 'Değiştirmeden kapat', done: 'Tamam', write: 'Buraya yazın', lettering: 'Yazı tipi', ink: 'Mürekkep', from: 'Hazır metin',
+    toSanta: 'Noel Baba’ya mektup', fromSanta: 'Noel Baba’dan yanıt',
+    inks: { navy: 'Lacivert', white: 'Beyaz', red: 'Kırmızı', green: 'Yeşil', gold: 'Altın', blue: 'Mavi', brown: 'Kahverengi' },
+  },
+  letters: {
+    toSanta: 'Sevgili Noel Baba,\n\nBenim adım {name}. Yaşadığım yer: {town}.\n\nBu yıl ben \n\nNoel’de en çok istediğim şey \n\nBaşka biri için dileğim de \n\nRen geyiklerine benden selam söyle.\n\nSevgiler, {name}',
+    fromSanta: 'Sevgili {name},\n\nMektubun bu sabah Kuzey Kutbu’na ulaştı, köşeleri biraz buz tutmuştu. İki kere okudum.\n\nElfler harıl harıl çalışıyor, ren geyikleri iniş alıştırması yapıyor. Haritamda da kırmızı bir raptiye var, altında şu yazıyor: {town}.\n\nBirbirinize iyi bakın, kapının ışığını da açık bırakın.\n\nSevgiyle,\nNoel Baba',
+  },
+
+  view: {
+    deleted: 'Bu silinmiş.', ready: 'Postaya hazır', picture: 'Kaydettiğiniz resim',
+    delete: 'Sil', deleteAsk: 'Bu silinsin mi?', deleteNote: 'Bu uygulamadan silinir. Galerinizdeki kopyalar kalır.', keep: 'Kalsın',
+    noAccess: 'Fotoğraflarınıza erişim yok', noAccessNote: 'Cihazınızın ayarlarından bu uygulamaya izin verin.',
+    send: 'Gönder', gallery: 'Galeriye kaydet', inGallery: 'Galerinizde', wallpaper: 'Duvar kâğıdı',
+  },
+
+  settings: {
+    title: 'Ayarlar', language: 'Dil',
+    name: 'Çocuğun adı', firstName: 'Adı', town: 'Yaşadığınız yer', townHint: 'Şehir ya da ilçe', note: 'Aramalarda, sohbette ve mektuplarda kullanılır. Bu cihazdan asla çıkmaz',
+    voice: 'Noel Baba’nın sesi', voiceNote: 'Noel Baba cihazınızın kendi okuma sesiyle konuşur, bu yüzden her cihazda biraz farklı duyulur. Hiç ses gelmiyorsa medya sesini açın.',
+    hear: 'Dinleyin', sample: 'Ho ho ho! Merhaba {name}, ben Noel Baba.',
+    parents: 'Ebeveynler için',
+    parentsNote: 'Noel Baba’nın aramalarda ve sohbette söylediği her şey önceden yazıldı. Karşı tarafta kimse yok ve çocuğunuzun yazdığı, söylediği ya da fotoğrafını çektiği hiçbir şey bir yere gönderilmez. Resimler cihazdan ancak siz paylaşırsanız çıkar.',
+    adsNote: 'Uygulama Google’dan birkaç reklam gösterir. Reklamlar çocuklara uygun olacak şekilde ayarlanmıştır ve çocuğunuzun ilgi alanlarına göre seçilmez. Google reklam göndermek için cihazın internet adresi gibi bazı bilgilerini alır. Tam ekran reklam bir aramayı asla bölmez.',
+    thanks: 'Teşekkürler', thanksNote: 'Tabler Icons, MIT lisansı. Harita şekilleri: Natural Earth, kamu malı. Yazı tipleri: Google Fonts, SIL Open Font Licence.',
+    version: (v) => `Sürüm ${v}`,
+  },
+};
