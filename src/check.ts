@@ -1,7 +1,7 @@
 // Run: npm run check. The parts that can go wrong quietly: dates, the route, the game, the chat matcher and the translations.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { isComeback, mayInterrupt, opensRoom } from './lib/ad-rules.ts';
+import { isComeback, mayInterrupt, opensRoom, RELOAD, reloadIn } from './lib/ad-rules.ts';
 import { dhm, untilChristmas } from './lib/christmas.ts';
 import { LANGS, langFor } from './lib/langs.ts';
 import { flight, sleighAt, STOPS } from './lib/sleigh.ts';
@@ -58,6 +58,7 @@ assert.ok(!mayInterrupt(now, 0, now + min) && !mayInterrupt(now, 0, now - min) &
 assert.ok(isComeback(5 * min, '/make') && !isComeback(5 * min, '/talk') && !isComeback(5 * min, '/editor') && !isComeback(min, '/'));
 assert.ok(!isComeback(now - Infinity, '/'));
 assert.ok(opensRoom('/play', '/quiz') && !opensRoom('/quiz', '/play') && !opensRoom('/', '/make') && !opensRoom('/santa', '/ring') && !opensRoom('/', '/settings') && !opensRoom('/', '/language') && !opensRoom('/', '/welcome'));
+assert.ok(RELOAD >= min && reloadIn(now, now) === RELOAD && reloadIn(now, now - min + 1) === 1 && reloadIn(now, now - 2 * min) === 0 && reloadIn(now, 0) === 0, 'native ads reload sooner than Google advises');
 const account = /ACCOUNT = '(.+?)'/.exec(readFileSync('src/components/ads.tsx', 'utf8'))![1];
 assert.ok(readFileSync('app.json', 'utf8').includes(`${account}~`), 'the App ID and the ad units belong to different AdMob accounts');
 console.log('all checks passed');

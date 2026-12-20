@@ -3,7 +3,6 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { FlatList, Pressable, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { NativeCard } from '../../components/ads';
 import { Stamp } from '../../components/stamp';
 import { Button, Txt } from '../../components/ui';
 import { STICKERS } from '../../data/art';
@@ -22,7 +21,7 @@ export default function SavedTab() {
     <FlatList key={columns} numColumns={columns} style={{ flex: 1, backgroundColor: C.page }} data={items} keyExtractor={(i) => i.name}
       contentContainerStyle={{ padding: GUTTER, paddingTop: top + 20, gap: 12, flexGrow: 1 }} columnWrapperStyle={{ gap: 12, alignItems: 'flex-start' }}
       ListHeaderComponent={<Txt v="hero" style={{ marginBottom: 8 }}>{T.saved.title}</Txt>}
-      ListFooterComponent={items.length > 0 ? <NativeCard /> : undefined} removeClippedSubviews={false}
+      removeClippedSubviews={false}
       ListEmptyComponent={
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, paddingBottom: 48 }}>
           <Image source={STICKERS.find((x) => x.id === 'fun-37')!.src} style={{ width: 168, height: 110 }} contentFit="contain" />
