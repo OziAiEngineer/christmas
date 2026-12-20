@@ -3,21 +3,21 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import { AppState, I18nManager, Image, Platform, useWindowDimensions, View } from 'react-native';
 import mobileAds, {
   AdEventType, AdsConsent, AgeRestrictedTreatment, AppOpenAd, BannerAd, BannerAdSize, InterstitialAd, MaxAdContentRating,
-  NativeAd, NativeAdChoicesPlacement, NativeAdView, NativeAsset, NativeAssetType, NativeMediaAspectRatio, NativeMediaView, TestIds, useNativeAd,
+  NativeAd, NativeAdChoicesPlacement, NativeAdView, NativeAsset, NativeAssetType, NativeMediaAspectRatio, NativeMediaView, TestIds,
 } from 'react-native-google-mobile-ads';
 import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context';
 import app from '../../app.json';
-import { bannerRoom, isComeback, mayInterrupt, opensRoom } from '../lib/ad-rules';
+import { bannerRoom, isComeback, mayInterrupt, opensRoom, reloadIn } from '../lib/ad-rules';
 import { T } from '../lib/lang';
 import { getState } from '../lib/store';
-import { C, MAX_W, R } from '../theme';
+import { C, R } from '../theme';
 import { ScreenEdges, Txt } from './ui';
 
 const ACCOUNT = 'ca-app-pub-6596974448570811';
 // Real ads switch on by themselves once app.json holds this account's App ID. Until then every ad is Google's sample.
 const REAL = !__DEV__ && JSON.stringify(app).includes(`${ACCOUNT}~`);
 const CALL = ['/ring', '/talk'], NIGHT = [...CALL, '/tracker'];
-const NO_BANNER = ['/settings', '/language', '/welcome']; // the last two have a native ad in its place
+const NO_BANNER = ['/settings', '/language', '/welcome']; // no ad under these; the last two have a native ad of their own
 const UNIT = {
   banner: REAL ? `${ACCOUNT}/4698111997` : TestIds.BANNER,
   native: REAL ? `${ACCOUNT}/1169930527` : TestIds.NATIVE,
@@ -25,7 +25,7 @@ const UNIT = {
   appOpen: REAL ? `${ACCOUNT}/4701660626` : TestIds.APP_OPEN,
 };
 
-/** `strip` is the room for the banner. It closes when there is no banner to put in it. `tall` is the banner's own height, once known. */
+/** `strip` is the room for the ad under the screens. It closes when no banner comes to stand in for a native ad. `tall` is the banner's own height, once known. */
 let state: { on: boolean; strip: boolean; tall?: number } = { on: false, strip: Platform.OS === 'android' };
 const listeners = new Set<() => void>();
 const set = (change: Partial<typeof state>) => { state = { ...state, ...change }; listeners.forEach((l) => l()); };
@@ -96,14 +96,51 @@ function Banner({ plain }: { plain: boolean }) {
   );
 }
 
-/** Wraps every screen: starts the ads, puts one banner under them all, and picks the moments for full-screen ones. */
+/**
+ * The native ad under the screens. After a minute it is changed for a new one, but only while it is on the screen and the app is open:
+ * Google counts an ad asked for with the screen off as one that nobody saw. A failed reload leaves the ad that is up.
+ */
+function useFootAd(wanted: boolean) {
+  const [ad, setAd] = useState<NativeAd | null>(); // null: none has come
+  const askedAt = useRef(0); // kept while the ad is away, so going to Settings and back does not bring a new one sooner
+  useEffect(() => () => ad?.destroy(), [ad]); // an ad is let go once the next one is up
+  useEffect(() => {
+    if (!wanted) return;
+    let gone = false, asking = false, timer: ReturnType<typeof setTimeout> | undefined;
+    const ask = () => {
+      if (asking || AppState.currentState !== 'active') return; // asked again when the app is back
+      asking = true;
+      askNative().then(
+        (a) => { if (gone) a.destroy(); else setAd(a); },
+        () => { if (!gone) setAd((up) => up ?? null); },
+      ).finally(() => {
+        asking = false;
+        askedAt.current = Date.now(); // counted from the answer, so every ad gets its whole minute on the screen
+        if (!gone) wait();
+      });
+    };
+    const wait = () => { clearTimeout(timer); timer = setTimeout(ask, reloadIn(Date.now(), askedAt.current)); };
+    wait();
+    const sub = AppState.addEventListener('change', (s) => { if (s === 'active') wait(); });
+    return () => { gone = true; clearTimeout(timer); sub.remove(); };
+  }, [wanted]);
+  return ad;
+}
+
+/**
+ * Wraps every screen: starts the ads, puts one ad under them all, and picks the moments for full-screen ones. The ad is a native one,
+ * or the banner while no native ad comes. In Santa's calls it is always the plain banner, so no install button sits by "Hang up".
+ */
 export function AdFrame({ children }: { children: ReactNode }) {
   const path = usePathname();
   const here = useRef(path);
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const ads = useAds();
-  const strip = ads.strip && !NO_BANNER.includes(path);
+  const call = CALL.includes(path);
+  const foot = !NO_BANNER.includes(path); // a screen with the ad under it
+  const native = useFootAd(ads.on && foot && !call);
+  const strip = foot && (ads.strip || (!call && !!native));
   useEffect(() => {
     if (opensRoom(here.current, path)) showAd('interstitial');
     here.current = path;
@@ -122,17 +159,22 @@ export function AdFrame({ children }: { children: ReactNode }) {
     return () => sub.remove();
   }, []);
 
-  const call = CALL.includes(path);
   const night = NIGHT.includes(path);
+  const line = night ? C.nightLine : C.line;
+  // The room is kept from the start, at the size of the ad that goes there, so nothing moves under a finger. A banner that stands in
+  // for a native ad keeps the native ad's room, so that the screen does not jump when a native ad comes after all.
+  const room = call ? (ads.tall ?? bannerRoom(width, height)) : stripTall(width);
   return (
     <ScreenEdges.Provider value={insets}>
       <SafeAreaInsetsContext.Provider value={strip ? { ...insets, bottom: 0 } : insets}>
         <View style={{ flex: 1 }}>{children}</View>
       </SafeAreaInsetsContext.Provider>
       {strip && (
-        // The room is kept from the start, at the size of the banner, so nothing moves under a finger.
-        <View style={{ height: 1 + (ads.tall ?? bannerRoom(width, height)) + insets.bottom, backgroundColor: night ? C.night : C.page, borderTopWidth: 1, borderTopColor: night ? C.nightLine : C.line }}>
-          {ads.on && <Banner key={call ? 'call' : 'app'} plain={call} />}
+        // Right under the tab bar, so the ad is its own layer: a tinted panel with a firm edge, nothing like the white bar above it.
+        <View style={[{ height: (call ? 1 : AD_EDGE) + room + insets.bottom, backgroundColor: night ? C.night : C.page, borderTopWidth: 1, borderTopColor: line }, !call && AD_LAYER]}>
+          {call ? ads.on && <Banner key="call" plain />
+            : native ? <NativeBody ad={native} tall={room} />
+            : native === null && ads.on && <Banner key="app" plain={false} />}
         </View>
       )}
     </ScreenEdges.Provider>
@@ -175,65 +217,48 @@ export function NativeStrip({ more = false }: { more?: boolean }) {
   }, [on, more]);
   if (ad === null || (!on && !strip)) return <View style={{ height: bottom }} />;
 
-  const roomy = width >= 600; // every Fire tablet. On a phone the text needs half of the width
-  const tall = width >= 800 ? 200 : roomy ? 160 : 144;
-  const size = roomy ? { fontSize: 18, lineHeight: 24 } : { fontSize: 15, lineHeight: 20 };
+  const tall = stripTall(width);
   return (
-    <View style={{ height: tall + 1 + bottom }}>
-      {ad && (
-        <NativeAdView nativeAd={ad} style={{ width: '100%', height: tall + 1, borderTopWidth: 1, borderTopColor: C.line, backgroundColor: C.card }}>
-          <View style={{ flex: 1, flexDirection: 'row' }}>
-            <NativeMediaView resizeMode="contain" style={{ width: Math.max(120, Math.min(tall * shape(ad), width * (roomy ? 0.55 : 0.5))), height: tall, aspectRatio: undefined }} />
-            <View style={{ flex: 1, gap: 4, padding: roomy ? 16 : 12 }}>
-              <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', paddingRight: 24 /* Google's own ad mark sits in this corner */ }}>
-                <AdMark />
-                {ad.advertiser && <NativeAsset assetType={NativeAssetType.ADVERTISER}><Txt v="small" maxFontSizeMultiplier={1.2} numberOfLines={1} style={{ flexShrink: 1 }}>{ad.advertiser}</Txt></NativeAsset>}
-              </View>
-              <NativeAsset assetType={NativeAssetType.HEADLINE}><Txt v="label" maxFontSizeMultiplier={1} numberOfLines={width >= 800 ? 1 : 2} style={size}>{ad.headline}</Txt></NativeAsset>
-              {width >= 800 && !!ad.body && <NativeAsset assetType={NativeAssetType.BODY}><Txt v="small" maxFontSizeMultiplier={1.2} numberOfLines={2}>{ad.body}</Txt></NativeAsset>}
-              {!!ad.callToAction && (
-                <NativeAsset assetType={NativeAssetType.CALL_TO_ACTION}>
-                  <Txt v="label" maxFontSizeMultiplier={1} numberOfLines={1} style={{ ...size, marginTop: 'auto', backgroundColor: C.raised, borderRadius: R.control, overflow: 'hidden', textAlign: 'center', paddingVertical: 10, paddingHorizontal: 12 }}>{ad.callToAction}</Txt>
-                </NativeAsset>
-              )}
-            </View>
-          </View>
-        </NativeAdView>
-      )}
+    <View style={{ height: tall + AD_EDGE + bottom }}>
+      {ad && <View style={AD_LAYER}><NativeBody ad={ad} tall={tall} /></View>}
     </View>
   );
 }
 
 /**
- * Goes last in a list, so it pushes nothing down when it arrives. Keep removeClippedSubviews={false} on that list and
- * the plain View around the ad: before both were added, a card that loaded off the screen showed no picture.
+ * The ad under the screens is set apart as its own layer: a firm navy edge on top and a tinted panel, so that it never reads as part of
+ * the white tab bar right above it. AdMob and the store rules ask that an ad can be told from the app at a glance, more so for children.
  */
-export function NativeCard() {
-  const { nativeAd: ad } = useNativeAd({ adUnitId: UNIT.native, autoLoad: useAds().on, requestOptions: request });
-  if (!ad) return null;
+const AD_TINT = C.raised, AD_EDGE = 2;
+const AD_LAYER = { backgroundColor: AD_TINT, borderTopWidth: AD_EDGE, borderTopColor: 'rgba(20,33,61,0.35)' } as const;
+/** The height of a native ad along the foot of a screen. Its picture needs 120 or more, or Google sends no video ads. */
+const stripTall = (width: number) => (width >= 800 ? 200 : width >= 600 ? 160 : 144);
+
+/** A native ad laid out as a strip: its picture at one end, the words and the button beside it. */
+function NativeBody({ ad, tall }: { ad: NativeAd; tall: number }) {
+  const { width } = useWindowDimensions();
+  const roomy = width >= 600; // every Fire tablet. On a phone the text needs half of the width
+  const size = roomy ? { fontSize: 18, lineHeight: 24 } : { fontSize: 15, lineHeight: 20 };
   return (
-    <View style={{ width: '100%', maxWidth: MAX_W, alignSelf: 'center', marginTop: 16, backgroundColor: C.card, borderRadius: R.card, overflow: 'hidden' }}>
-      <NativeAdView nativeAd={ad}>
-        <View style={{ flexDirection: 'row', gap: 12, padding: 16, paddingRight: 40 /* Google's own ad mark sits in this corner */ }}>
-          {ad.icon && <NativeAsset assetType={NativeAssetType.ICON}><Image source={{ uri: ad.icon.url }} style={{ width: 48, height: 48, borderRadius: R.control }} /></NativeAsset>}
-          <View style={{ flex: 1, gap: 4 }}>
-            <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
-              <AdMark />
-              {ad.advertiser && <NativeAsset assetType={NativeAssetType.ADVERTISER}><Txt v="small" numberOfLines={1} style={{ flexShrink: 1 }}>{ad.advertiser}</Txt></NativeAsset>}
-            </View>
-            <NativeAsset assetType={NativeAssetType.HEADLINE}><Txt v="label" numberOfLines={2}>{ad.headline}</Txt></NativeAsset>
+    <NativeAdView nativeAd={ad} style={{ width: '100%', height: tall, backgroundColor: AD_TINT }}>
+      <View style={{ flex: 1, flexDirection: 'row' }}>
+        <NativeMediaView resizeMode="contain" style={{ width: Math.max(120, Math.min(tall * shape(ad), width * (roomy ? 0.55 : 0.5))), height: tall, aspectRatio: undefined }} />
+        <View style={{ flex: 1, gap: 4, padding: roomy ? 16 : 12 }}>
+          <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', paddingRight: 24 /* Google's own ad mark sits in this corner */ }}>
+            {/* Google's rules: the icon must be shown whenever the ad has one. */}
+            {ad.icon && <NativeAsset assetType={NativeAssetType.ICON}><Image source={{ uri: ad.icon.url }} style={{ width: 28, height: 28, borderRadius: 6 }} /></NativeAsset>}
+            <AdMark />
+            {ad.advertiser && <NativeAsset assetType={NativeAssetType.ADVERTISER}><Txt v="small" maxFontSizeMultiplier={1.2} numberOfLines={1} style={{ flexShrink: 1 }}>{ad.advertiser}</Txt></NativeAsset>}
           </View>
-        </View>
-        <NativeMediaView resizeMode="contain" style={{ width: '100%', aspectRatio: Math.max(shape(ad), 1.2) /* an upright picture would fill the screen */ }} />
-        <View style={{ padding: 16, gap: 12 }}>
-          {!!ad.body && <NativeAsset assetType={NativeAssetType.BODY}><Txt v="small" numberOfLines={3}>{ad.body}</Txt></NativeAsset>}
+          <NativeAsset assetType={NativeAssetType.HEADLINE}><Txt v="label" maxFontSizeMultiplier={1} numberOfLines={width >= 800 ? 1 : 2} style={size}>{ad.headline}</Txt></NativeAsset>
+          {width >= 800 && !!ad.body && <NativeAsset assetType={NativeAssetType.BODY}><Txt v="small" maxFontSizeMultiplier={1.2} numberOfLines={2}>{ad.body}</Txt></NativeAsset>}
           {!!ad.callToAction && (
             <NativeAsset assetType={NativeAssetType.CALL_TO_ACTION}>
-              <Txt v="label" style={{ backgroundColor: C.raised, borderRadius: R.control, overflow: 'hidden', textAlign: 'center', paddingVertical: 13 }}>{ad.callToAction}</Txt>
+              <Txt v="label" maxFontSizeMultiplier={1} numberOfLines={1} style={{ ...size, marginTop: 'auto', backgroundColor: C.card, borderRadius: R.control, overflow: 'hidden', textAlign: 'center', paddingVertical: 10, paddingHorizontal: 12 }}>{ad.callToAction}</Txt>
             </NativeAsset>
           )}
         </View>
-      </NativeAdView>
-    </View>
+      </View>
+    </NativeAdView>
   );
 }

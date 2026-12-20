@@ -3,7 +3,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useRef } from 'react';
 import { FlatList, Pressable, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { NativeCard } from '../../components/ads';
 import { takesPhoto } from '../../components/artwork';
 import { Stamp } from '../../components/stamp';
 import { Chips, Icon, Txt } from '../../components/ui';
@@ -31,7 +30,7 @@ export default function Make() {
         data={TEMPLATES.filter((t) => t.kind === kind)} keyExtractor={(t) => t.id} initialNumToRender={6} windowSize={5}
         contentContainerStyle={{ padding: GUTTER, paddingTop: 4, gap: 16 }} columnWrapperStyle={{ gap: 16 }}
         ListHeaderComponent={<Txt v="small">{T.make.kinds[kind].note}</Txt>}
-        ListFooterComponent={<NativeCard />} removeClippedSubviews={false}
+        removeClippedSubviews={false}
         renderItem={({ item, index }) => (
           <Pressable accessibilityRole="button" accessibilityLabel={T.make.design(T.make.kinds[kind].label, index + 1)}
             onPress={() => router.push({ pathname: '/editor', params: { template: item.id } })} style={({ pressed }) => pressed && { opacity: 0.75 }}>
