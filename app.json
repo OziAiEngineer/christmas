@@ -10,10 +10,10 @@
     "backgroundColor": "#F3F6F9",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.bzapps.christamasfun"
+      "bundleIdentifier": "com.santacall.christmascards"
     },
     "android": {
-      "package": "com.bzapps.christamasfun",
+      "package": "com.santacall.christmascards",
       "versionCode": 5,
       "allowBackup": false,
       "adaptiveIcon": {
