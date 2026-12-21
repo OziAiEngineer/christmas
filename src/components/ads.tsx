@@ -7,7 +7,7 @@ import mobileAds, {
 } from 'react-native-google-mobile-ads';
 import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context';
 import app from '../../app.json';
-import { bannerRoom, isComeback, mayInterrupt, opensRoom, reloadIn } from '../lib/ad-rules';
+import { bannerMax, bannerRoom, isComeback, mayInterrupt, opensRoom, reloadIn } from '../lib/ad-rules';
 import { T } from '../lib/lang';
 import { getState } from '../lib/store';
 import { C, R } from '../theme';
@@ -19,10 +19,10 @@ const REAL = !__DEV__ && JSON.stringify(app).includes(`${ACCOUNT}~`);
 const CALL = ['/ring', '/talk'], NIGHT = [...CALL, '/tracker'];
 const NO_BANNER = ['/settings', '/language', '/welcome']; // no ad under these; the last two have a native ad of their own
 const UNIT = {
-  banner: REAL ? `${ACCOUNT}/4698111997` : TestIds.BANNER,
-  native: REAL ? `${ACCOUNT}/1169930527` : TestIds.NATIVE,
-  interstitial: REAL ? `${ACCOUNT}/3384709522` : TestIds.INTERSTITIAL,
-  appOpen: REAL ? `${ACCOUNT}/4701660626` : TestIds.APP_OPEN,
+  banner: REAL ? `${ACCOUNT}/7619696910` : TestIds.BANNER,
+  native: REAL ? `${ACCOUNT}/1342576520` : TestIds.NATIVE,
+  interstitial: REAL ? `${ACCOUNT}/3505705439` : TestIds.INTERSTITIAL,
+  appOpen: REAL ? `${ACCOUNT}/3258293427` : TestIds.APP_OPEN,
 };
 
 /** `strip` is the room for the ad under the screens. It closes when no banner comes to stand in for a native ad. `tall` is the banner's own height, once known. */
@@ -83,14 +83,14 @@ export function showAd(kind: Kind) {
 }
 
 /**
- * As wide as the screen. Google opens it large by itself when it arrives and leaves a button that folds it down. That large part lies
- * over the app, so during Santa's calls the banner is a plain one: "Answer" and "Hang up" stay free.
+ * As wide as the screen and exactly as tall as the ad: only an inline banner tells its real height. Not collapsible on purpose. Google
+ * folds banners only in its large anchored size, and there most ads left half of the room empty.
  */
-const FOLDS = { networkExtras: { collapsible: 'bottom' as const } };
-function Banner({ plain }: { plain: boolean }) {
+function Banner({ width }: { width: number }) {
   const seen = useRef(false); // a failed refresh leaves the last banner standing
+  useEffect(() => () => set({ tall: undefined }), []);
   return (
-    <BannerAd unitId={UNIT.banner} size={BannerAdSize.LARGE_ANCHORED_ADAPTIVE_BANNER} requestOptions={plain ? undefined : FOLDS}
+    <BannerAd unitId={UNIT.banner} size={BannerAdSize.INLINE_ADAPTIVE_BANNER} maxHeight={bannerMax(width)}
       onAdLoaded={({ height }) => { seen.current = true; set({ tall: height }); }}
       onAdFailedToLoad={() => { if (!seen.current) { failedAt = Date.now(); set({ strip: false }); } }} />
   );
@@ -135,7 +135,7 @@ export function AdFrame({ children }: { children: ReactNode }) {
   const path = usePathname();
   const here = useRef(path);
   const insets = useSafeAreaInsets();
-  const { width, height } = useWindowDimensions();
+  const { width } = useWindowDimensions();
   const ads = useAds();
   const call = CALL.includes(path);
   const foot = !NO_BANNER.includes(path); // a screen with the ad under it
@@ -163,7 +163,7 @@ export function AdFrame({ children }: { children: ReactNode }) {
   const line = night ? C.nightLine : C.line;
   // The room is kept from the start, at the size of the ad that goes there, so nothing moves under a finger. A banner that stands in
   // for a native ad keeps the native ad's room, so that the screen does not jump when a native ad comes after all.
-  const room = call ? (ads.tall ?? bannerRoom(width, height)) : stripTall(width);
+  const room = call ? (ads.tall ?? bannerRoom(width)) : stripTall(width);
   return (
     <ScreenEdges.Provider value={insets}>
       <SafeAreaInsetsContext.Provider value={strip ? { ...insets, bottom: 0 } : insets}>
@@ -172,9 +172,9 @@ export function AdFrame({ children }: { children: ReactNode }) {
       {strip && (
         // Right under the tab bar, so the ad is its own layer: a tinted panel with a firm edge, nothing like the white bar above it.
         <View style={[{ height: (call ? 1 : AD_EDGE) + room + insets.bottom, backgroundColor: night ? C.night : C.page, borderTopWidth: 1, borderTopColor: line }, !call && AD_LAYER]}>
-          {call ? ads.on && <Banner key="call" plain />
+          {call ? ads.on && <Banner key={width} width={width} />
             : native ? <NativeBody ad={native} tall={room} />
-            : native === null && ads.on && <Banner key="app" plain={false} />}
+            : native === null && ads.on && <Banner key={width} width={width} />}
         </View>
       )}
     </ScreenEdges.Provider>
