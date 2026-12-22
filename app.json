@@ -3,7 +3,7 @@
     "name": "Santa Call & Christmas Cards",
     "slug": "sleigh-post",
     "scheme": "sleighpost",
-    "version": "1.2.3",
+    "version": "1.2.4",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -13,8 +13,8 @@
       "bundleIdentifier": "com.santacall.christmascards"
     },
     "android": {
-      "package": "com.santacall.christmascards",
-      "versionCode": 8,
+      "package": "com.santaclaude.santacall.christmascards",
+      "versionCode": 9,
       "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#C4281F",
@@ -114,7 +114,7 @@
       [
         "react-native-google-mobile-ads",
         {
-          "androidAppId": "ca-app-pub-6596974448570811~5370964217",
+          "androidAppId": "ca-app-pub-6596974448570811~7208915214",
           "delayAppMeasurementInit": true
         }
       ]

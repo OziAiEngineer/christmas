@@ -19,10 +19,10 @@ const REAL = !__DEV__ && JSON.stringify(app).includes(`${ACCOUNT}~`);
 const CALL = ['/ring', '/talk'], NIGHT = [...CALL, '/tracker'];
 const NO_BANNER = ['/settings', '/language', '/welcome']; // no ad under these; the last two have a native ad of their own
 const UNIT = {
-  banner: REAL ? `${ACCOUNT}/7619696910` : TestIds.BANNER,
-  native: REAL ? `${ACCOUNT}/1342576520` : TestIds.NATIVE,
-  interstitial: REAL ? `${ACCOUNT}/3505705439` : TestIds.INTERSTITIAL,
-  appOpen: REAL ? `${ACCOUNT}/3258293427` : TestIds.APP_OPEN,
+  banner: REAL ? `${ACCOUNT}/8357832007` : TestIds.BANNER,
+  native: REAL ? `${ACCOUNT}/2964236227` : TestIds.NATIVE,
+  interstitial: REAL ? `${ACCOUNT}/3053534433` : TestIds.INTERSTITIAL,
+  appOpen: REAL ? `${ACCOUNT}/3105505321` : TestIds.APP_OPEN,
 };
 
 /** `strip` is the room for the ad under the screens. It closes when no banner comes to stand in for a native ad. `tall` is the banner's own height, once known. */
