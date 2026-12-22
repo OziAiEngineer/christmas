@@ -1,6 +1,6 @@
 {
   "name": "sleighpost",
-  "version": "1.2.0",
+  "version": "1.2.4",
   "main": "index",
   "dependencies": {
     "@expo-google-fonts/bricolage-grotesque": "^0.4.2",

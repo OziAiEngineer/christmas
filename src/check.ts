@@ -1,7 +1,7 @@
 // Run: npm run check. The parts that can go wrong quietly: dates, the route, the game, the chat matcher and the translations.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { isComeback, mayInterrupt, opensRoom, RELOAD, reloadIn } from './lib/ad-rules.ts';
+import { bannerRoom, isComeback, mayInterrupt, opensRoom, RELOAD, reloadIn } from './lib/ad-rules.ts';
 import { dhm, untilChristmas } from './lib/christmas.ts';
 import { LANGS, langFor } from './lib/langs.ts';
 import { flight, sleighAt, STOPS } from './lib/sleigh.ts';
@@ -57,6 +57,8 @@ assert.ok(mayInterrupt(now, now - 35_000) && !mayInterrupt(now, now - 34_999), '
 assert.ok(!mayInterrupt(now, 0, now + min) && !mayInterrupt(now, 0, now - min) && mayInterrupt(now, 0, now + 10 * min), 'an ad could cover Santa’s call');
 assert.ok(isComeback(5 * min, '/make') && !isComeback(5 * min, '/talk') && !isComeback(5 * min, '/editor') && !isComeback(min, '/'));
 assert.ok(!isComeback(now - Infinity, '/'));
+// Google's own banners were 61, 91 and 99 tall at the first three widths
+assert.deepEqual([392, 600, 800, 900].map(bannerRoom), [61, 94, 100, 112], 'room for the banner');
 assert.ok(opensRoom('/play', '/quiz') && !opensRoom('/quiz', '/play') && !opensRoom('/', '/make') && !opensRoom('/santa', '/ring') && !opensRoom('/', '/settings') && !opensRoom('/', '/language') && !opensRoom('/', '/welcome'));
 assert.ok(RELOAD >= min && reloadIn(now, now) === RELOAD && reloadIn(now, now - min + 1) === 1 && reloadIn(now, now - 2 * min) === 0 && reloadIn(now, 0) === 0, 'native ads reload sooner than Google advises');
 const account = /ACCOUNT = '(.+?)'/.exec(readFileSync('src/components/ads.tsx', 'utf8'))![1];

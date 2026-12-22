@@ -42,7 +42,7 @@ The brand fonts have Latin letters only, so other scripts use the device's own f
 ## Ads
 
 Every ad is Google's sample until `androidAppId` in `app.json` holds the account's own App ID (the one with `~`). The real ad units then switch on by themselves in release builds. Never tap a real ad.
-One banner sits under every screen except Settings, the language screen and the welcome pages. The last two have a native ad in its place. Keep "Next" and "Continue" at the top there, because AdMob does not allow an ad beside such buttons. Full-screen ads come at most every 35 seconds, when a screen is opened or a card is saved. iOS has no App ID yet, so an iOS build would crash on opening.
+One native ad sits under every screen except Settings, and is changed for a new one after a minute. A banner stands in while no native ad comes, and in Santa’s calls there is always a banner. The banner is as wide as the screen and as tall as the ad. It is not collapsible: Google does that only in its large anchored size, and never on screens 800 wide or more. In 34 test loads of that size at 392 and 600 wide, 5 folded and 20 left part of the room empty. Keep "Next" and "Continue" at the top there, because AdMob does not allow an ad beside such buttons. Full-screen ads come at most every 35 seconds, when a screen is opened or a card is saved. iOS has no App ID yet, so an iOS build would crash on opening.
 
 ## Before publishing
 

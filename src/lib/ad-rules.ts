@@ -21,5 +21,7 @@ export const RELOAD = 60 * SEC;
 /** How long until the next native ad may be asked for, counted from the last time one was. */
 export const reloadIn = (now: number, askedAt: number) => Math.max(0, askedAt + RELOAD - now);
 
-/** The room to keep for a full-width banner until Google says how tall it is. Measured, see `src/check.ts`. */
-export const bannerRoom = (width: number, height: number) => Math.round(Math.max(50, Math.min(150, height * 0.2, width / 6)));
+/** High enough for a 728 x 90 picture to reach both sides. */
+export const bannerMax = (width: number) => Math.max(100, Math.ceil(width * 90 / 728));
+/** The room to keep until Google says how tall the banner is. Most are 320 x 50 in shape, so the room hardly changes when one arrives. */
+export const bannerRoom = (width: number) => Math.min(bannerMax(width), Math.round(width * 50 / 320));

@@ -1,50 +1,65 @@
-# Amazon Appstore listing
+# Amazon Appstore listing (version 1.2.4)
 
-Copy each block into the matching field. It describes version 1.0.2, which has no ads. For version 1.1.0 and later, which have ads, also make the changes at the end.
+Copy each block into the matching field. All text is plain, with no HTML.
 
 ## Display title
 
 Santa Call & Christmas Cards
 
-## Short description
+## Short description (at most 1,200 characters, no line breaks; Fire TV shows only the first 200)
 
-Get a call from Santa, make Christmas photo cards, write letters to the North Pole and follow the sleigh on Christmas Eve. One festive app for the whole family, with no account and no ads.
+Get a pretend voice or video call from Santa that says your child's name, then make Christmas photo cards, write a letter to Santa and track Santa's sleigh on Christmas Eve. One festive family app with 42 photo frames, 10 greeting cards, 185 stickers, 24 letter papers and wallpapers, Christmas wishes to share, a Christmas quiz, tic-tac-toe against Santa, the nice list and four bedtime stories Santa reads aloud. In 16 languages, with no account needed.
 
-## Long description
+## Long description (at most 4,000 characters)
 
 Santa has a phone, and he knows your child's name.
 
-Plan a voice or video call for now or later, pick what Santa should talk about, and watch the tablet ring. Santa is a cartoon who speaks with your tablet's own reading voice. Everything he says was written in advance, so nobody is on the other end.
-
-MAKE CHRISTMAS CARDS
-Put a photo into one of 42 frames, write on 10 greeting cards, then add any of 185 stickers and a message. Save the card to your gallery or share it with family.
-
-WRITE TO SANTA
-Choose one of 24 letter papers and write a letter in a handwritten style.
-
-FOLLOW THE SLEIGH
-Watch Santa's 53 stops on the map on Christmas Eve, or try a practice flight any day before.
+SANTA CALLS YOUR CHILD
+Set up a voice or video call from Santa for right now or for later, choose what he talks about, and watch the phone or tablet ring. Santa is a friendly cartoon who speaks with your device's own reading voice. Everything he says is written in advance, so it is a pretend call with nobody on the other end. In a video call your child appears in the corner of the screen, and nothing is recorded.
 
 CHAT WITH SANTA
-Ask about the reindeer, the elves or the chimney. The answers are written in advance and friendly.
+Ask Santa about the reindeer, the elves or how he gets down the chimney. His answers are written in advance and always kind.
 
-PLAY AND WIND DOWN
-Try the Christmas quiz, play noughts and crosses against Santa, look yourself up on the nice list, or let Santa read one of four bedtime stories.
+MAKE CHRISTMAS PHOTO CARDS
+Put a photo into one of 42 Christmas photo frames, or write on one of 10 greeting cards. Decorate it with 185 stickers, add your own message, then save the card to your gallery or share it with family and friends.
+
+WRITE A LETTER TO SANTA
+Choose one of 24 illustrated letter papers and write your Christmas wish list in a handwritten style.
+
+TRACK SANTA'S SLEIGH
+On Christmas Eve, follow Santa's sleigh to 53 stops around the world on the map. Before then, try a practice flight on any day.
+
+CHRISTMAS WISHES AND WALLPAPERS
+Copy or share ready-made Christmas wishes for family and friends, or put one straight onto a card. Save one of 24 festive designs or set it as your wallpaper.
+
+GAMES AND BEDTIME STORIES
+Play the Christmas quiz, with eight questions that are different every time. Challenge Santa at noughts and crosses (tic-tac-toe), look yourself up on the nice list, and let Santa read one of four bedtime stories aloud.
+
+IN 16 LANGUAGES
+English, Arabic, German, Japanese, Spanish, Urdu, Hindi, Dutch, Chinese (Simplified), Korean, French, Italian, Portuguese, Russian, Turkish and Indonesian. Choose yours when you first open the app, or change it later in Settings. Santa speaks your language if your device has a voice for it. If not, his words appear as text.
 
 FOR PARENTS
-There is no account to create and there are no ads. Names, photos and letters stay on your device, and pictures leave it only when you share them. Video calls show your child in the corner of the screen, and nothing is recorded.
+No account is needed. Names, photos and letters stay on your device, and pictures leave it only when you share them. The app shows ads from Google that are set for children and are not based on your child's interests. A full-screen ad never interrupts a call with Santa.
 
-## Product feature bullets
+## Product feature bullets (three to five, one per line)
 
-Voice and video calls from Santa that use your child's name
-Christmas photo cards with 42 frames and 185 stickers
-Letters to Santa on 24 illustrated papers
-A sleigh map with 53 stops, plus practice flights before Christmas Eve
-Quiz, noughts and crosses, the nice list and four bedtime stories
+Pretend voice and video calls from Santa that say your child's name
+Christmas photo cards with 42 frames, 10 greeting cards and 185 stickers
+Letters to Santa and wallpapers on 24 illustrated designs
+Santa tracker with 53 stops on Christmas Eve, plus practice flights
+Christmas quiz, tic-tac-toe, the nice list and bedtime stories in 16 languages
 
-## Keywords
+## Keywords (comma separated)
 
-santa call, call from santa, christmas cards, christmas photo frames, letter to santa, santa tracker, christmas stickers, christmas games, santa video call, christmas stories
+santa call, call from santa, santa video call, fake call from santa, talk to santa, chat with santa, letter to santa, santa letter, santa tracker, track santa, christmas cards, christmas photo frames, christmas photo editor, christmas stickers, greeting cards, christmas wishes, christmas wallpapers, christmas games, christmas quiz, kids christmas, bedtime stories, north pole, reindeer, elves, nice list, christmas eve, xmas, merry christmas
+
+## Search notes
+
+- The first 200 characters of the short description hold the main search terms: Santa call, video call, Christmas photo cards, letter to Santa, track Santa's sleigh.
+- Keywords are the words people type. They contain no other app's name and no trademark (for example no "Elf on the Shelf" or "NORAD"), because Amazon's listing policy rejects that.
+- The listing uses the words US shoppers search for (tic-tac-toe, Xmas), while the app says "noughts and crosses".
+- The app speaks 16 languages, so add translated listings for the big Amazon markets (German, Spanish, French, Italian, Japanese, Portuguese) to be found there.
+- Christmas searches rise from early November: have the app live and the screenshots fresh before then.
 
 ## Pictures
 
@@ -57,30 +72,14 @@ santa call, call from santa, christmas cards, christmas photo frames, letter to 
 
 ## Content rating and privacy questions
 
-| Question | Answer for this version | Why |
+| Question | Answer | Why |
 |---|---|---|
 | Violence, drugs, nudity, sex, intolerance, profanity | None | |
-| Advertisements | No | Change this when ads are added |
+| Advertisements | Yes | Google AdMob: banner, native, interstitial and app-open ads, set for children |
 | Account creation or personal information collected | No | The child's name and town are saved only on the device |
 | Location | No | The nearest stop comes from the time zone, not from GPS |
 | Gambling | No | |
 | User-generated content or chat between users | No | Santa's replies are written in advance |
-| Collects or sends user data to third parties | No | The app makes no network requests. Change this when ads are added, and add a privacy policy link |
-
-## Changes for version 1.1.0 and later (with ads)
-
-| Where | Change |
-|---|---|
-| Short description | Replace "with no account and no ads" with "with no account needed" |
-| Long description, FOR PARENTS | Replace the first sentence with: There is no account to create. The app shows a few ads from Google, set to suit children and not chosen from a child's interests. A full-screen ad never interrupts a call. |
-| Advertisements | Yes |
-| Collects or sends user data to third parties | Yes. Google AdMob receives device details, such as the internet address, to send ads |
-| Privacy policy link | Required. It has to name Google AdMob and say that ads use Google's child settings |
-
-## Changes for version 1.2.0 (languages)
-
-| Where | Change |
-|---|---|
-| Language support | English, Arabic, German, Japanese, Spanish, Urdu, Hindi, Dutch, Chinese (Simplified), Korean, French, Italian, Portuguese (Brazil), Russian, Turkish, Indonesian |
-| Long description, before FOR PARENTS | Add: IN 16 LANGUAGES / Choose your language when you first open the app, or change it later in Settings. Santa speaks it too if your tablet has a voice for it. If not, his words appear as text. |
-| Product feature bullets | Add: 16 languages, including Arabic, German, Hindi, Japanese, Spanish and Urdu |
+| Collects or sends user data to third parties | Yes | Google AdMob receives device details, such as the internet address, to send ads |
+| Privacy policy link | Required | It has to name Google AdMob and say that ads use Google's child settings |
+| Language support | English, Arabic, German, Japanese, Spanish, Urdu, Hindi, Dutch, Chinese (Simplified), Korean, French, Italian, Portuguese (Brazil), Russian, Turkish, Indonesian | |
